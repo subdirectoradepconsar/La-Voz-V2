@@ -1,3 +1,13 @@
+// ============================================================
+// logica.js - SCRIPT COMPARTIDO (se carga en TODAS las paginas)
+// Contiene:
+//   1. Menu de navegacion (hamburguesa) -> necesita #hamburger y #nav-menu
+//   2. Visor ampliado de memes (solo actua si existe #modal-meme, ver humor.html)
+// DISENO: aqui NO se cambian colores ni tamanos; eso vive en css/.
+//   Solo se tocan las clases que se agregan/quitan (navegacion--active, activo).
+// ============================================================
+
+// ---------- 1. MENU DE NAVEGACION ----------
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 
@@ -31,6 +41,7 @@ navLinks.forEach(link => {
     });
 });
 
+// ---------- 2. VISOR DE MEMES (modal) ----------
 // Visor ampliado para el feed de memes.
 const modalMeme = document.getElementById('modal-meme');
 const modalImg = document.getElementById('modal-img');

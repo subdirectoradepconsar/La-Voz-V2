@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+    <!-- Google Analytics: mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -14,19 +15,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Recomendaciones de cultura, ocio y bienestar para disfrutar el tiempo libre.">
     <meta name="theme-color" content="#e0ad32">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Tiempo Libre</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; a_tiempo_libre.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-1">
     <link rel="stylesheet" href="css/a_tiempo_libre.css?v=20261104-2">
 </head>
 
 <body class="page-tiempo">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -66,88 +71,108 @@
         </div>
     </header>
 
+    <!-- ================= CONTENIDO PRINCIPAL DE TIEMPO LIBRE ================= -->
     <main class="leisure-main" id="contenido-principal">
         <section class="leisure-shell" aria-labelledby="leisure-title">
+            <!-- Encabezado de la sección -->
             <header class="leisure-heading">
                 <p class="leisure-kicker">Ocio · Cultura · Bienestar</p>
+                <!-- Título grande (su tamaño está aquí directo en font-size) -->
                 <h1 id="leisure-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">Break: tiempo para recargar</h1>
                 <p class="leisure-deck">El descanso que tu mente merece</p>
                 <p class="leisure-intro">Artistas, cineastas, escritores y experiencias para explorar, descubrir y
                     disfrutar en tu tiempo libre.</p>
             </header>
 
+            <!-- =========================================================================
+                 RECOMENDACIONES CULTURALES (3 TARJETAS: LITERATURA, PODCAST Y CINE)
+                 =========================================================================
+                 Cada <article class="leisure-card ..."> es UNA recomendación.
+                 Cada mes solo cambia dentro de cada tarjeta:
+                   1) Imagen de portada en src="img/tiempo_libre/..." (y su alt="...")
+                   2) Título en <h2>
+                   3) Autor / Conducción / Dirección en <p class="leisure-byline">
+                   4) Reseña en <p class="leisure-card__description">
+                   5) Link y texto del botón en <a class="leisure-card__link" href="...">
+                 ========================================================================= -->
             <div class="leisure-grid" aria-label="Recomendaciones culturales">
+                <!-- Tarjeta 1: LITERATURA -->
                 <article class="leisure-card leisure-card--literature">
                     <div class="leisure-card__media"><img class="leisure-card__image"
-                            src="img/tiempo_libre/el-hombre-mas-rico-de-babilonia.jpg?v=20261030-1"
-                            alt="Portada del libro El hombre más rico de Babilonia, de George S. Clason" loading="lazy"></div>
+                            src="img/tiempo_libre/cuento-de-navidad.jpg"
+                            alt="Portada del libro Cuentos de Navidad, de Charles Dickens" loading="lazy"></div>
                     <div class="leisure-card__body">
                         <div class="leisure-card__category-row"><span
                                 class="leisure-category leisure-category--literature">Literatura</span><img
                                 class="leisure-category-gif" src="img/tiempo_libre/gift/libro.gif" alt=""
                                 aria-hidden="true"></div>
-                        <h2>El hombre más rico de Babilonia</h2>
-                        <p class="leisure-byline"><span class="leisure-byline__label">Autor</span><span>George S.
-                                Clason</span></p>
-                        <p class="leisure-card__description">Un libro que enseña principios básicos para administrar el
-                            dinero, ahorrar y construir patrimonio a través de historias ambientadas en la antigua
-                            Babilonia. Presenta consejos prácticos sobre cómo controlar los gastos, evitar deudas
-                            innecesarias y desarrollar hábitos financieros saludables.</p>
+                        <h2>Cuento de Navidad</h2>
+                        <p class="leisure-byline"><span class="leisure-byline__label">Autor</span><span>Charles Dickens</span></p>
+                        <p class="leisure-card__description">Una clásica historia que invita a reflexionar sobre la empatía, la generosidad y el valor de las relaciones humanas. A través de la transformación de Ebenezer Scrooge, este relato recuerda la importancia de compartir, valorar a quienes nos rodean y reconocer que nunca es tarde para cambiar nuestra manera de ver la vida.</p>
                         <a class="leisure-card__link"
-                            href="https://www.amazon.com.mx/s?k=El+hombre+m%C3%A1s+rico+de+Babilonia+George+S+Clason"
+                            href="https://www.amazon.com.mx/s?k=Cuento+de+Navidad+Charles+Dickens"
                             target="_blank" rel="noopener noreferrer">Comprar en Amazon<span
                                 aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
+                <!-- Tarjeta 2: PODCAST -->
                 <article class="leisure-card leisure-card--podcast">
                     <div class="leisure-card__media"><img class="leisure-card__image"
-                            src="img/tiempo_libre/neurona-financiera.jpg?v=20261030-1"
-                            alt="Portada del podcast Neurona Financiera con Rodrigo Álvarez" loading="lazy">
+                            src="img/tiempo_libre/entiende-tu-mente.jpg"
+                            alt="Portada de Lo Mejor de Entiende Tu Mente en Spotify" loading="lazy">
                     </div>
                     <div class="leisure-card__body">
                         <div class="leisure-card__category-row"><span
                                 class="leisure-category leisure-category--podcast">Podcast</span><img
                                 class="leisure-category-gif" src="img/tiempo_libre/gift/podcast.gif" alt=""
                                 aria-hidden="true"></div>
-                        <h2>Neurona Financiera</h2>
-                        <p class="leisure-byline"><span class="leisure-byline__label">Conducción</span><span>Rodrigo
-                                Álvarez</span></p>
-                        <p class="leisure-card__description">Un podcast que explica cómo mejorar la relación con el
-                            dinero y tomar decisiones financieras más conscientes. Aborda temas como el ahorro, la
-                            inversión, la planificación económica y los hábitos que permiten alcanzar una mayor
-                            estabilidad financiera.</p>
-                        <a class="leisure-card__link" href="https://open.spotify.com/search/Neurona%20Financiera"
+                        <h2>Entiende Tu Mente – Cómo gestionar las emociones en Navidad</h2>
+                        <p class="leisure-byline"><span class="leisure-byline__label">Conducción</span><span>Molo Cebrián, Luis Muiño y Mónica González</span></p>
+                        <p class="leisure-card__description">Un podcast de psicología que aborda diferentes aspectos de la salud emocional y las relaciones personales. Sus episodios pueden ser una buena compañía durante diciembre, una temporada en la que las reuniones, las expectativas sociales y los recuerdos pueden despertar distintas emociones. Una invitación a escucharnos, cuidar nuestro bienestar y disfrutar las fiestas sin exigencias.</p>
+                        <a class="leisure-card__link" href="https://open.spotify.com/search/Entiende%20Tu%20Mente"
                             target="_blank" rel="noopener noreferrer">Escuchar en Spotify<span
                                 aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
+                <!-- Tarjeta 3: CINE -->
                 <article class="leisure-card leisure-card--cinema">
                     <div class="leisure-card__media"><img class="leisure-card__image"
-                            src="img/tiempo_libre/the-big-short.jpg?v=20261030-1"
-                            alt="Cartel de la película La gran apuesta (The Big Short)" loading="lazy">
+                            src="img/tiempo_libre/klaus-2019.jpg"
+                            alt="Cartel de la película Klaus" loading="lazy">
                     </div>
                     <div class="leisure-card__body">
                         <div class="leisure-card__category-row"><span
                                 class="leisure-category leisure-category--cinema">Cine</span><img
                                 class="leisure-category-gif" src="img/tiempo_libre/gift/accion.gif" alt=""
                                 aria-hidden="true"></div>
-                        <h2>La gran apuesta (The Big Short) (2015)</h2>
-                        <p class="leisure-byline"><span class="leisure-byline__label">Dirección</span><span>Adam
-                                McKay</span></p>
-                        <p class="leisure-card__description">Una película basada en hechos reales que explica cómo
-                            varios inversionistas anticiparon la crisis financiera de 2008 en Estados Unidos. A través
-                            de sus historias, muestra cómo funcionan los mercados financieros, los créditos hipotecarios
-                            y los riesgos de invertir sin comprender las consecuencias.</p>
-                        <a class="leisure-card__link" href="https://www.primevideo.com/search/ref=atv_nb_sr?phrase=The+Big+Short"
-                            target="_blank" rel="noopener noreferrer">Ver en Prime Video <span
+                        <h2>Klaus (2019)</h2>
+                        <p class="leisure-byline"><span class="leisure-byline__label">Dirección</span><span>Sergio Pablos</span></p>
+                        <p class="leisure-card__description">Una película animada que cuenta una historia sobre la generosidad, la empatía y el poder de los pequeños actos para transformar la vida de las personas. En medio del espíritu navideño, nos recuerda que compartir, ayudar y crear vínculos puede generar cambios significativos, incluso cuando parecen pequeños.</p>
+                        <a class="leisure-card__link" href="https://www.netflix.com/search?q=Klaus"
+                            target="_blank" rel="noopener noreferrer">Ver en Netflix<span
                                 aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
             </div>
 
+            <!-- =========================================================================
+                 CARRUSEL DE EVENTOS Y SALIDAS
+                 =========================================================================
+                 Cada <article class="event-slide"> es UN evento del carrusel.
+                 Para agregar otro evento: copia y pega un bloque <article class="event-slide">...</article>
+                 (sin las flechas prev/next, que solo van en el primero) y cambia:
+                   1) Imagen del cartel en src="img/tiempo_libre/..."
+                   2) Categoría en <span class="leisure-category ..."> (Evento, Concierto, Cine, etc.)
+                   3) Título en <h3> y descripción en <p>
+                   4) Datos de la lista <ul class="leisure-details">:
+                      - Gratis: usa class="leisure-detail--free" y #detail-icon-free
+                      - Con costo: usa class="leisure-detail--paid" y #detail-icon-money
+                      - Lugar: #detail-icon-location | Fecha: #detail-icon-calendar | Hora: #detail-icon-clock
+                 OJO: no cambies las clases events-* ni event-slide porque js/tiempo_libre.js las usa.
+                 ========================================================================= -->
             <section class="events-showcase" aria-labelledby="events-title">
                 <div class="events-showcase__heading">
                     <div>
@@ -156,6 +181,7 @@
                     </div>
                 </div>
 
+                <!-- Iconos vectoriales (SVG) reutilizables para los detalles de eventos (gratis, costo, lugar, fecha, hora). No borrar -->
                 <svg class="leisure-icon-sprite" aria-hidden="true">
                     <symbol id="detail-icon-money" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"></circle>
@@ -183,10 +209,11 @@
                 <div class="events-carousel" aria-roledescription="carrusel" aria-label="Eventos recomendados"
                     tabindex="0">
                     <div class="events-track">
+                        <!-- Evento 1 (incluye las flechas ← y → del carrusel) -->
                         <article class="event-slide" aria-label="1 de 3">
                             <div class="event-slide__media event-slide__media--single event-slide__media--single-cover">
-                                <img src="img/tiempo_libre/filij-2026.jpg?v=20261030-1"
-                                    alt="Cartel de la Feria Internacional del Libro Infantil y Juvenil (FILIJ) 2026" loading="lazy">
+                                <img src="img/tiempo_libre/pinatas-mexicanas.jpg"
+                                    alt="Piñatas colgadas en la exposición del Museo de Arte Popular" loading="lazy">
                                 <span class="event-slide__swipe-hint">Desliza <b aria-hidden="true">↔</b></span>
                                 <div class="events-showcase__controls" aria-label="Controles del carrusel">
                                     <button class="events-control events-control--prev" type="button"
@@ -196,92 +223,91 @@
                                 </div>
                             </div>
                             <div class="event-slide__body">
-                                <span class="leisure-category leisure-category--event">Evento</span>
-                                <h3>Feria Internacional del Libro Infantil y Juvenil (FILIJ) 2026</h3>
-                                <p>Un encuentro dedicado a la lectura y la literatura para niñas, niños y jóvenes, con
-                                    libros, actividades culturales y propuestas para disfrutar en familia.</p>
+                                <span class="leisure-category leisure-category--event">Exposición</span>
+                                <h3>Exposición de piñatas mexicanas</h3>
+                                <p>Una exposición que celebra una de las tradiciones más representativas de las fiestas decembrinas en México. A través de piñatas elaboradas por artesanos, el Museo de Arte Popular presenta una muestra que destaca la creatividad, el color y el valor cultural de esta expresión artesanal, con una temática especial que conmemora los 200 años de relaciones México-Francia.</p>
                                 <ul class="leisure-details">
-                                    <li class="leisure-detail--free"><svg class="leisure-detail__icon"
+                                    <li class="leisure-detail--paid"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
-                                            <use href="#detail-icon-free"></use>
-                                        </svg><span>Entrada libre</span></li>
+                                            <use href="#detail-icon-money"></use>
+                                        </svg><span>Desde $60 MXN.</span></li>
                                     <li class="leisure-detail--location"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-location"></use>
-                                        </svg><span>Centro Nacional de las Artes (CENART), Coyoacán, CDMX</span></li>
+                                        </svg><span>Museo de Arte Popular, Revillagigedo 11, Centro Histórico, Cuauhtémoc, CDMX.</span></li>
                                     <li class="leisure-detail--date"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-calendar"></use>
-                                        </svg><span>13 al 22 de noviembre de 2026</span></li>
+                                        </svg><span>7 de noviembre al 13 de diciembre de 2026.</span></li>
                                     <li class="leisure-detail--time"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-clock"></use>
-                                        </svg><span>Horarios por confirmar.</span></li>
+                                        </svg><span>Horarios del museo: martes a domingo, de 10:00 a 18:00 horas.</span></li>
                                 </ul>
                             </div>
                         </article>
 
+                        <!-- Evento 2 -->
                         <article class="event-slide" aria-label="2 de 3" aria-hidden="true">
                             <div class="event-slide__media event-slide__media--single event-slide__media--single-cover">
-                                <img src="img/tiempo_libre/foro-musica-nueva-2026.jpg"
-                                    alt="Foro Internacional de Música Nueva Manuel Enríquez" loading="lazy">
+                                <img src="img/tiempo_libre/navidades-en-mexico.jpg"
+                                    alt="Árboles de Navidad y la bandera de México en el espectáculo Navidades en México" loading="lazy">
                                 <span class="event-slide__swipe-hint">Desliza <b aria-hidden="true">↔</b></span>
                             </div>
                             <div class="event-slide__body">
-                                <span class="leisure-category leisure-category--culture">Concierto</span>
-                                <h3>Foro Internacional de Música Nueva Manuel Enríquez</h3>
-                                <p>Una propuesta para descubrir nuevas expresiones musicales a través de conciertos de
-                                    intérpretes y ensambles nacionales e internacionales en distintos recintos
-                                    culturales de la ciudad.</p>
+                                <span class="leisure-category leisure-category--culture">Espectáculo</span>
+                                <h3>Navidades en México</h3>
+                                <p>Un espectáculo del Ballet Folklórico de México de Amalia Hernández que reúne danza, música y tradiciones para celebrar la Navidad mexicana. A través de una puesta en escena que incorpora villancicos, pastorelas y danzas tradicionales, ofrece una experiencia cultural para disfrutar del espíritu decembrino en uno de los recintos históricos más emblemáticos de la ciudad.</p>
                                 <ul class="leisure-details">
                                     <li class="leisure-detail--paid"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-money"></use>
-                                        </svg><span>Costo y programación por confirmar</span></li>
+                                        </svg><span>Boletos desde $1,180 MXN, más cargos por servicio.</span></li>
                                     <li class="leisure-detail--location"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-location"></use>
-                                        </svg><span>Diversos recintos culturales de la CDMX, incluidos Bellas Artes y el
-                                            Centro Nacional de las Artes.</span></li>
+                                        </svg><span>Castillo de Chapultepec, Primera Sección del Bosque de Chapultepec, CDMX.</span></li>
                                     <li class="leisure-detail--date"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-calendar"></use>
-                                        </svg><span>6 al 21 de noviembre de 2026</span></li>
+                                        </svg><span>17 al 27 de diciembre de 2026.</span></li>
                                     <li class="leisure-detail--time"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-clock"></use>
-                                        </svg><span>Horarios según cada presentación.</span></li>
+                                        </svg><span>Horarios según la programación de cada función.</span></li>
                                 </ul>
                             </div>
                         </article>
 
+                        <!-- Evento 3 -->
                         <article class="event-slide" aria-label="3 de 3" aria-hidden="true">
                             <div class="event-slide__media event-slide__media--single event-slide__media--single-cover">
-                                <img src="img/tiempo_libre/feciba-2026.jpg?v=20261030-1"
-                                    alt="Cartel del Festival de Cine de Barrio (FECIBA) 2026" loading="lazy">
+                                <img src="img/tiempo_libre/candlelight-navidad.jpg"
+                                    alt="Violín, velas y follaje del concierto Candlelight" loading="lazy">
                                 <span class="event-slide__swipe-hint">Desliza <b aria-hidden="true">↔</b></span>
                             </div>
                             <div class="event-slide__body">
-                                <span class="leisure-category leisure-category--music">Cine</span>
-                                <h3>Festival de Cine de Barrio (FECIBA) 2026</h3>
-                                <p>Una muestra cinematográfica que acerca películas e historias comunitarias al público,
-                                    promueve el cine mexicano y latinoamericano y lleva proyecciones a espacios fuera de
-                                    los circuitos comerciales habituales.</p>
+                                <span class="leisure-category leisure-category--music">Concierto</span>
+                                <h3>Candlelight: Clásicos de Navidad</h3>
+                                <p>Una experiencia musical a la luz de las velas que reúne clásicos navideños en un ambiente íntimo. El repertorio incluye canciones tradicionales de la temporada, como O Holy Night, We Wish You a Merry Christmas, Let It Snow, Jingle Bells y Feliz Navidad, ideal para disfrutar de una velada musical durante las fiestas.</p>
                                 <ul class="leisure-details">
                                     <li class="leisure-detail--paid"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-money"></use>
-                                        </svg><span>Costo de acceso por confirmar</span></li>
+                                        </svg><span>Desde $300 MXN.</span></li>
                                     <li class="leisure-detail--location"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-location"></use>
-                                        </svg><span>Distintas sedes de la alcaldía Magdalena Contreras, CDMX</span></li>
+                                        </svg><span>El Cantoral, Puente Xoco s/n, colonia Xoco, alcaldía Benito Juárez, CDMX.</span></li>
                                     <li class="leisure-detail--date"><svg class="leisure-detail__icon"
                                             aria-hidden="true">
                                             <use href="#detail-icon-calendar"></use>
-                                        </svg><span>18 al 22 de noviembre de 2026</span></li>
+                                        </svg><span>18 al 20 de diciembre de 2026.</span></li>
+                                    <li class="leisure-detail--time"><svg class="leisure-detail__icon"
+                                            aria-hidden="true">
+                                            <use href="#detail-icon-clock"></use>
+                                        </svg><span>Horarios según la programación de cada presentación.</span></li>
                                 </ul>
-                                <p class="event-slide__disclaimer">Más información en sic.cultura.gob.mx</p>
                             </div>
                         </article>
                     </div>
@@ -320,18 +346,11 @@
                     aria-hidden="true"></a></p>
     </footer>
 
-    <div class="leisure-modal" id="leisure-event-modal" role="dialog" aria-modal="true"
-        aria-label="Invitación a evento especial: Mireya Cervantes en vivo" aria-hidden="true">
-        <div class="leisure-modal__dialog">
-            <button class="leisure-modal__close" id="leisure-modal-close" type="button"
-                aria-label="Cerrar ventana emergente">&times;</button>
-            <img class="leisure-modal__image" src="img/tiempo_libre/mireya-cervantes-2026.jpg"
-                alt="Mireya Cervantes en vivo - Concurso de Canto Voces de Tlalpan 2026, Inauguración el domingo 22 de noviembre de 5:00 p.m. a 8:00 p.m. en el Museo de Historia de Tlalpan">
-        </div>
-    </div>
+    <!-- Este mes Tiempo libre no lleva ventana emergente.
+         No pegues un flyer aquí: la página abre directo en las recomendaciones y en los eventos. -->
 
     <script src="js/logica.js"></script>
-    <script src="js/tiempo_libre.js?v=20261104-2"></script>
+    <script src="js/tiempo_libre.js?v=20261127-1"></script>
 </body>
 
 </html>

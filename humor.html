@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+    <!-- Google Analytics: mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -12,17 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="El lado creativo y divertido de CONSAR: memes y contenidos para compartir.">
     <meta name="theme-color" content="#c6531a">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Humor</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; humor.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/humor.css?v=20260902-1">
 </head>
 
 <body class="page-humor">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -54,20 +59,39 @@
         </div>
     </header>
 
+    <!-- ================= CONTENIDO PRINCIPAL DE HUMOR ================= -->
     <main id="contenido-principal">
+        <!-- Encabezado de la sección -->
         <section class="humor-hero" aria-labelledby="humor-title">
             <div class="humor-container humor-heading">
                 <p class="humor-eyebrow">Lo que compartimos</p>
+                <!-- Título grande (su tamaño está aquí directo en font-size) -->
                 <h1 id="humor-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">El lado creativo y divertido de CONSAR</h1>
             </div>
         </section>
 
+        <!-- Video + galería de memes -->
         <section class="humor-feed" aria-label="Feed multimedia de humor">
+            <!-- VIDEO DE HUMOR: para cambiar el video, guarda el nuevo .mp4 en img/humor/ y cambia la ruta en src="..."
+                 (si un mes no hay video, puedes comentar o borrar este bloque <div class="humor-container humor-reel">...</div>) -->
             <div class="humor-container humor-reel" aria-label="Video de humor">
                 <video class="humor-video" src="img/humor/humor.mp4" controls playsinline preload="metadata"></video>
             </div>
 
+            <!-- =========================================================================
+                 GALERÍA DE MEMES — CÓMO AGREGAR, CAMBIAR O QUITAR UN MEME
+                 =========================================================================
+                 Cada <article class="meme-card"> ... </article> es UN meme.
+                 Al darle clic se abre solito en grande (de eso se encarga js/logica.js).
+                 Para agregar otro meme: copia y pega un bloque <article class="meme-card">...</article>
+                 y solo cambia:
+                   1) src="img/humor/..."  -> la imagen del meme (guárdala en img/humor/)
+                   2) alt="..."            -> descripción corta del meme
+                   3) aria-label="..."     -> texto descriptivo del botón (opcional)
+                 OJO: no cambies las clases meme-card, contenedor__meme ni meme_img porque el visor en grande las usa.
+                 ========================================================================= -->
             <div class="humor-container humor-gallery">
+                <!-- Meme 1 -->
                 <article class="meme-card">
                     <button class="contenedor__meme" type="button" aria-label="Ampliar meme Encuentros cercanos con tu futuro">
                         <img class="meme_img" src="img/humor/ME1.jpg" alt="Meme del gatito: Encuentros cercanos con tu futuro" loading="eager">
@@ -75,6 +99,7 @@
                     </button>
                 </article>
 
+                <!-- Meme 2 -->
                 <article class="meme-card">
                     <button class="contenedor__meme" type="button" aria-label="Ampliar meme de la hormiguita">
                         <img class="meme_img" src="img/humor/ME2.jpg" alt="Meme de la hormiguita, MEMESAR" loading="lazy">
@@ -82,6 +107,7 @@
                     </button>
                 </article>
 
+                <!-- Meme 3 -->
                 <article class="meme-card">
                     <button class="contenedor__meme" type="button" aria-label="Ampliar meme del cerdito futbolista">
                         <img class="meme_img" src="img/humor/ME3.jpg" alt="Meme del cerdito futbolista: Hazle zoom a mi patita derecha" loading="lazy">
@@ -93,6 +119,7 @@
         </section>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos reservados. 2026.</p>
@@ -108,6 +135,8 @@
         <p class="footer__whatsapp-row">Sigue el canal de CONSAR en WhatsApp: <a href="https://whatsapp.com/channel/0029VbD3v7bCsU9HXTioib1q" target="_blank" rel="noopener noreferrer" aria-label="Abrir canal de CONSAR en WhatsApp"><img src="img/icons/whatsapp.svg" alt="" aria-hidden="true"></a></p>
     </footer>
 
+    <!-- ================= VISOR EN GRANDE DE MEMES (MODAL) ================= -->
+    <!-- Esta ventanita se llena sola al darle clic a cualquier meme. No cambies los id="modal-meme", "modal-cerrar" ni "modal-img" -->
     <div class="modal-meme" id="modal-meme" role="dialog" aria-modal="true" aria-label="Meme ampliado" aria-hidden="true">
         <button class="modal-meme__cerrar" id="modal-cerrar" type="button" aria-label="Cerrar visor"><span aria-hidden="true">&times;</span></button>
         <div class="modal-meme__dialog">

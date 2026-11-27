@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+    <!-- Google Analytics: esto mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -12,30 +13,38 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="La Voz CONSAR: información, comunidad y contenidos para nuestro equipo.">
+    <!-- Color de la barra del navegador en celular -->
     <meta name="theme-color" content="#08192d">
-    <title>La Voz | Noviembre 2026</title>
+    <!-- Nombre de la pestaña del navegador (cambia el mes cada edición) -->
+    <title>La Voz | Diciembre 2026</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Aquí se cargan los tipos de letra de Google Fonts (Outfit para títulos y Plus Jakarta Sans para textos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet">
+    <!-- Archivo de diseño (CSS) solo para la portada: aquí se mueven colores, fondos, tamaños y animaciones -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/index.css?v=20261105-1">
 </head>
 
 <body class="page-index">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
+            <!-- Logo de La Voz -->
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz" aria-current="page">
                 <img class="header__logo--img" src="img/logo_la_voz.svg" alt="La Voz" width="440" height="89">
             </a>
 
+            <!-- Botón menú hamburguesa en celular (no quitar id="hamburger") -->
             <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú de navegación"
                 aria-controls="nav-menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
 
+            <!-- Enlaces del menú principal -->
             <nav class="navegacion" id="nav-menu" aria-label="Navegación principal">
                 <a class="navegacion__enlace" href="accion.html">Acción</a>
                 <a class="navegacion__enlace" href="brujula.html">Brújula</a>
@@ -45,6 +54,7 @@
                 <a class="navegacion__enlace" href="conexion.html">Conexión</a>
             </nav>
 
+            <!-- Iconos de redes sociales -->
             <div class="header__topbar">
                 <div class="iconsLinks" role="group" aria-label="Redes sociales de CONSAR">
                     <a href="https://www.facebook.com/ConsarMexico/?locale=es_LA" target="_blank"
@@ -63,21 +73,29 @@
         </div>
     </header>
 
+    <!-- ================= PORTADA PRINCIPAL (HERO) ================= -->
     <main class="main-content" id="contenido-principal">
         <section class="hero-showcase" aria-labelledby="edition-title">
+            <!-- Brillos decorativos del fondo (su color se cambia en css/index.css) -->
             <div class="hero-showcase__glow hero-showcase__glow--one" aria-hidden="true"></div>
             <div class="hero-showcase__glow hero-showcase__glow--two" aria-hidden="true"></div>
 
+            <!-- Ilustración de la izquierda: cambia la imagen en src="..." cada mes (guárdala en img/inicio/) -->
             <figure class="hero-visual hero-visual--character">
                 <span class="hero-visual__halo" aria-hidden="true"></span>
-                <img src="img/inicio/PUERQUITO-REVOLUCIONARIO.png"
-                    alt="Puerquito revolucionario con sombrero y sarape" width="843" height="1185">
+                <img src="img/inicio/PUERQUITO-SANTA.png"
+                    alt="Puerquito vestido de Santa Claus dando un pulgar arriba" width="692" height="819">
             </figure>
 
+            <!-- Textos del centro de la portada: año, mes, número de edición y botón -->
             <div class="hero-copy">
+                <!-- Año -->
                 <span class="edition-year">2026</span>
-                <h1 id="edition-title">Noviembre</h1>
-                <p class="edition-number">Edición <span class="edition-number__badge">#188</span></p>
+                <!-- Mes principal en grande -->
+                <h1 id="edition-title">Diciembre</h1>
+                <!-- Número de edición -->
+                <p class="edition-number">Edición <span class="edition-number__badge">#189</span></p>
+                <!-- Botón que abre la ventanita de cumpleaños (no quites id="birthday-open") -->
                 <button class="birthday-cta" id="birthday-open" type="button" aria-haspopup="dialog"
                     aria-controls="birthday-modal">
                     <span class="birthday-cta__icon" aria-hidden="true">✦</span>
@@ -86,14 +104,16 @@
                 </button>
             </div>
 
+            <!-- Ilustración de la derecha: cambia la imagen en src="..." cada mes (guárdala en img/inicio/) -->
             <figure class="hero-visual hero-visual--toy">
                 <span class="hero-visual__orbit" aria-hidden="true"></span>
-                <img src="img/inicio/LOCOMOTORA-REVOLUCION.png" alt="Locomotora de vapor de la Revolución Mexicana" width="925"
-                    height="804">
+                <img src="img/inicio/ARBOL-NAVIDAD.png" alt="Árbol de Navidad con regalos" width="845"
+                    height="1024">
             </figure>
         </section>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos
@@ -122,22 +142,27 @@
                     aria-hidden="true"></a></p>
     </footer>
 
+    <!-- ================= VENTANITA EMERGENTE DE CUMPLEAÑOS (MODAL) ================= -->
+    <!-- Se abre al picar "Conoce a los festejados". No quites id="birthday-modal" ni id="birthday-close" -->
     <div class="birthday-modal" id="birthday-modal" role="dialog" aria-modal="true" aria-labelledby="birthday-title"
         aria-hidden="true">
+        <!-- Confeti animado (sus colores se mueven en css/index.css) -->
         <div class="confetti" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="birthday-modal__dialog">
             <button class="birthday-modal__close" id="birthday-close" type="button"
                 aria-label="Cerrar celebración">&times;</button>
+            <!-- Textos de la ventanita: recuerda cambiar el mes en el botón de abajo -->
             <span class="birthday-modal__icon" aria-hidden="true">🎉</span>
             <p class="birthday-modal__eyebrow">Celebramos en equipo</p>
             <h2 id="birthday-title">¡Hay mucho que festejar!</h2>
             <p>Descubre quiénes cumplen años este mes y acompáñanos a celebrarles.</p>
-            <a class="birthday-modal__link" href="cumpleaños.html">Ver festejados de noviembre <span
+            <a class="birthday-modal__link" href="cumpleaños.html">Ver festejados de diciembre <span
                     aria-hidden="true">→</span></a>
         </div>
     </div>
 
+    <!-- Scripts que abren el menú y la ventanita de cumpleaños (no mover) -->
     <script src="js/logica.js?v=20260821-2"></script>
     <script src="js/index.js?v=20260821-3"></script>
 </body>

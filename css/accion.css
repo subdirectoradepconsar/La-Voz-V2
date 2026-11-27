@@ -1,5 +1,13 @@
+/* ==========================================================================
+   DISEÑO DE LA PÁGINA ACCIÓN (accion.html)
+   Aquí se mueven colores vino/dorado, tipografías, tamaños de texto,
+   espaciados de la nota y la vista en celular.
+   ========================================================================== */
+
+/* Carga de fuentes desde Google Fonts (DM Serif Display, Outfit para títulos y Plus Jakarta Sans para texto) */
 @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
+/* PALETA DE COLORES DE ACCIÓN: cambia un color aquí y cambia en toda esta página */
 :root {
   --action-bg: #f8fafc;
   --action-surface: #fff;
@@ -102,6 +110,13 @@ body.page-accion {
 .hamburger { display: none; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 1px solid rgba(255,255,255,.18); border-radius: 11px; background: transparent; color: #fff; }
 .hamburger__line { display: block; width: 19px; height: 2px; margin: 4px auto; border-radius: 2px; background: currentColor; }
 
+/* ================= CONTENIDO DEL ARTÍCULO =================
+   - .action-article__header: etiquetita, título principal y subtítulo
+   - .action-card / .action-layout: tarjeta blanca y las 2 columnas (texto izq / foto y cita der)
+   - .action-lead::first-letter: letra capital grande al inicio del primer párrafo
+   - .action-stat: recuadro rosa destacado en medio del texto
+   - .action-media-card: tarjeta de la foto de la derecha
+   - .action-summary: recuadro de la frase/cita con comillas */
 .action-main { width: min(100% - 2rem, 1240px); margin-inline: auto; padding: .5rem 0 clamp(4rem,7vw,7rem); }
 .action-article__header { max-width: 940px; margin: 0 auto; text-align: center; }
 .action-kicker { margin: 0 0 .25rem; color: var(--action-wine-light); font-family: "Outfit", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
@@ -194,6 +209,9 @@ body.page-accion {
   .page-accion *, .page-accion *::before, .page-accion *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+/* ================= TAMAÑOS FINALES DE LETRA =================
+   OJO: estos tamaños de aquí abajo son los que REALMENTE mandan en pantalla
+   (le ganan a los de arriba). Si quieres cambiar el tamaño de los párrafos, títulos o cita, muévelo AQUÍ. */
 /* Escala de legibilidad: +30%, salvo la descripción secundaria del póster */
 body.page-accion { font-size: 1.2rem; line-height: 1.8; }
 .action-kicker { font-size: 1rem; }

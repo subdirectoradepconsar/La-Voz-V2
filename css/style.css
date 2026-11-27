@@ -1,3 +1,14 @@
+/* ==========================================================================
+   ESTILOS COMPARTIDOS (style.css)
+   Este archivo se carga en TODAS las páginas internas (Acción, Brújula,
+   Tiempo Libre, Crecimiento, Humor, Conexión y Cumpleaños).
+   OJO: NO se carga en index.html (la portada tiene sus propios estilos en css/index.css).
+
+   Si mueves algo aquí del header (barra de arriba) o del footer (pie de página),
+   el cambio se verá reflejado en todas las páginas internas al mismo tiempo.
+   ========================================================================== */
+
+/* Colores y fuentes base antiguas (las páginas actuales usan sus propias variables en cada CSS) */
 :root {
     --primario: #c400ff;
     --primarioAccion: #ef3e3e;
@@ -64,6 +75,8 @@ img {
 }
 
 /** ---------------- Header Institucional ---------------- **/
+/* Aquí cambias los colores del degradado azul marino de la barra de arriba
+   y el color azul cuando pasas el mouse por el menú */
 :root {
     --color-navy: #0b2341;
     --color-navy-dark: #061528;
@@ -723,6 +736,13 @@ img {
     height: 1.7rem;
     filter: brightness(0) invert(1);
 }
+
+/* ==========================================================================
+   AJUSTES FINALES QUE MANDAN EN HEADER (ICONOS) Y FOOTER (PIE DE PÁGINA)
+   Si quieres cambiar tamaño de iconos de redes, colores del footer, el botón
+   de correo ("Te queremos escuchar") o la fila de WhatsApp, muévelo AQUÍ
+   (estas reglas tienen !important y sobreescriben las de arriba).
+   ========================================================================== */
 
 /* Iconos del header: valores calculados de la página Acción */
 .header .header__topbar .iconsLinks {

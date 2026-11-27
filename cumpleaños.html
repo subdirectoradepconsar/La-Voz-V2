@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Google Analytics: esto mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -11,27 +12,37 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Nombre que sale en la pestaña del navegador -->
     <title>La Voz | Cumpleaños</title>
+    <!-- Iconito de la pestaña -->
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Aquí se carga el tipo de letra desde Google Fonts (Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Archivos de diseño (CSS):
+         style.css = barra de arriba y pie de página (compartido en todo el sitio)
+         cumpleanos.css = colores, letras y acomodo solo de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/cumpleanos.css?v=20260902-1">
 </head>
 
 <body class="page-cumpleanos">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
+            <!-- Logo principal (si lo cambias, reemplaza el archivo en img/logo_la_voz.svg) -->
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
                 <img class="header__logo--img" src="img/logo_la_voz.svg" alt="La Voz" width="440" height="89">
             </a>
 
+            <!-- Botón de menú hamburguesa para celular (no cambies el id="hamburger") -->
             <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú de navegación" aria-controls="nav-menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
 
+            <!-- Menú de secciones (no cambies id="nav-menu" ni la clase navegacion__enlace) -->
             <nav class="navegacion" id="nav-menu" aria-label="Menú principal">
                 <a class="navegacion__enlace" href="accion.html">Acción</a>
                 <a class="navegacion__enlace" href="brujula.html">Brújula</a>
@@ -41,6 +52,7 @@
                 <a class="navegacion__enlace" href="conexion.html">Conexión</a>
             </nav>
 
+            <!-- Iconos de redes sociales de la parte superior -->
             <div class="header__topbar">
                 <div class="iconsLinks" role="group" aria-label="Redes sociales de CONSAR">
                     <a href="https://www.facebook.com/ConsarMexico/?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook de CONSAR"><img class="icon" src="img/icons/facebook.svg" alt=""></a>
@@ -53,21 +65,31 @@
         </div>
     </header>
 
+    <!-- ================= CONTENIDO PRINCIPAL DE CUMPLEAÑOS ================= -->
     <main class="birthday-main">
         <section class="birthday-shell" aria-labelledby="birthday-title">
+            <!-- Encabezado de la página: aquí cambias el mes, el título y el subtítulo -->
             <div class="birthday-heading">
-                <p class="birthday-eyebrow">Noviembre 2026</p>
+                <!-- Mes y año de la edición (cámbialo cada mes) -->
+                <p class="birthday-eyebrow">Diciembre 2026</p>
+                <!-- Título grande (el tamaño de letra de este título está puesto aquí directo en font-size) -->
                 <h1 id="birthday-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">Cumpleaños</h1>
+                <!-- Frase debajo del título -->
                 <p>Un espacio para reconocer y celebrar a quienes forman parte de CONSAR.</p>
             </div>
 
+            <!-- Buscador y botones de filtro por departamento -->
             <div class="birthday-tools">
+                <!-- Caja de búsqueda: solo cambia el texto de placeholder="..." si quieres otro mensajito. No borres id="birthday-search" -->
                 <label class="birthday-search" for="birthday-search">
                     <span aria-hidden="true">⌕</span>
                     <span class="sr-only">Buscar colaborador</span>
                     <input id="birthday-search" type="search" placeholder="Buscar colaborador..." autocomplete="off" aria-controls="birthday-grid">
                 </label>
 
+                <!-- Botones para filtrar por departamento.
+                     OJO: el valor de data-filter="..." es la clave interna que debe coincidir
+                     con el data-area="..." que le pongas a cada persona abajo. -->
                 <div class="birthday-filters" role="group" aria-label="Filtrar por área">
                     <button class="filter-pill is-active" type="button" data-filter="todos" aria-pressed="true" aria-controls="birthday-grid">Todos</button>
                     <button class="filter-pill" type="button" data-filter="presidencia" aria-pressed="false" aria-controls="birthday-grid">Presidencia</button>
@@ -80,107 +102,170 @@
                 </div>
             </div>
 
-            <p class="birthday-results" aria-live="polite"><span id="birthday-count">23</span> colaboradores</p>
+            <!-- Contador de cuántas personas se muestran (el JavaScript lo actualiza solo al filtrar, pero puedes poner el total del mes aquí) -->
+            <p class="birthday-results" aria-live="polite"><span id="birthday-count">33</span> colaboradores</p>
 
+            <!-- =========================================================================
+                 TARJETAS DE CUMPLEAÑEROS — CÓMO AGREGAR, EDITAR O QUITAR UNA PERSONA
+                 =========================================================================
+                 Cada bloque <article class="birthday-card"> ... </article> es UNA persona.
+                 Para agregar a alguien nuevo: copia y pega un bloque completo <article>...</article>
+                 y cambia estos 5 datos:
+                   1) data-area="..."   -> Clave del departamento para que funcione el filtro.
+                                           Usa EXACTAMENTE una de estas palabras (en minúsculas y sin acentos):
+                                           presidencia | juridica | informacion | administracion |
+                                           operaciones | financiera | estudios
+                   2) data-name="..."   -> Nombre completo de la persona (lo usa el buscador).
+                   3) src="..." y alt="..." -> Ruta de la foto (guárdala en img/fotos/cumpleanos/)
+                                           y el nombre en alt.
+                   4) <span class="birthday-date"> -> Día y mes (ej. "3 Dic").
+                   5) <h2> y <p>        -> Nombre visible en la tarjeta y nombre completo del departamento.
+                 Para quitar a alguien: borra todo su bloque desde <article> hasta </article>.
+                 ========================================================================= -->
             <div class="birthday-grid" id="birthday-grid">
-                <article class="birthday-card" data-area="juridica" data-name="Sheyla Nathali Ochoa Montes">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1090.jpg" alt="Sheyla Nathali Ochoa Montes" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">3 Nov</span><h2>Sheyla Nathali Ochoa Montes</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Rocío Picazo Palomino">
+                    <!-- Foto de la persona (se recorta en círculo desde cumpleanos.css). Este mes aún no hay fotos: se usa pendiente.svg -->
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Rocío Picazo Palomino" width="96" height="96">
+                    <!-- Fecha, nombre y departamento que se ven en pantalla -->
+                    <div class="birthday-card__body"><span class="birthday-date">1 Dic</span><h2>Rocío Picazo Palomino</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="operaciones" data-name="Amelia Chávez Carrillo">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/596.jpg" alt="Amelia Chávez Carrillo" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">4 Nov</span><h2>Amelia Chávez Carrillo</h2><p>Vicepresidencia de Operaciones</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Raúl Sierra García">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Raúl Sierra García" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">1 Dic</span><h2>Raúl Sierra García</h2><p>Vicepresidencia Financiera</p></div>
                 </article>
-                <article class="birthday-card" data-area="administracion" data-name="Sergio Armando Zamora Vicuña">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1338.jpg" alt="Sergio Armando Zamora Vicuña" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">4 Nov</span><h2>Sergio Armando Zamora Vicuña</h2><p>Unidad de Administración y Finanzas</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Miriam Guadalupe Crisóstomo Martínez">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Miriam Guadalupe Crisóstomo Martínez" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">2 Dic</span><h2>Miriam Guadalupe Crisóstomo Martínez</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="estudios" data-name="Daniel Olmedo Aguilar">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1184.jpg" alt="Daniel Olmedo Aguilar" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">6 Nov</span><h2>Daniel Olmedo Aguilar</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
+                <article class="birthday-card" data-area="juridica" data-name="Alejandra Juárez Castañeda">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Alejandra Juárez Castañeda" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">2 Dic</span><h2>Alejandra Juárez Castañeda</h2><p>Vicepresidencia de Jurídica</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Juan Luis Ramírez Venado">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/404.jpg" alt="Juan Luis Ramírez Venado" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">8 Nov</span><h2>Juan Luis Ramírez Venado</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Andrea Castro Espinosa">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Andrea Castro Espinosa" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">3 Dic</span><h2>Andrea Castro Espinosa</h2><p>Vicepresidencia Financiera</p></div>
                 </article>
-                <article class="birthday-card" data-area="informacion" data-name="Joshimar Félix Velasco Jara">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1649.jpg" alt="Joshimar Félix Velasco Jara" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">8 Nov</span><h2>Joshimar Félix Velasco Jara</h2><p>Coordinación General de Información y Vinculación</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Yael Shaid Medina Méndez">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Yael Shaid Medina Méndez" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">4 Dic</span><h2>Yael Shaid Medina Méndez</h2><p>Vicepresidencia Financiera</p></div>
                 </article>
-                <article class="birthday-card" data-area="financiera" data-name="Ramón Alejandro Mena Sánchez">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1647.jpg" alt="Ramón Alejandro Mena Sánchez" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">9 Nov</span><h2>Ramón Alejandro Mena Sánchez</h2><p>Vicepresidencia Financiera</p></div>
+                <article class="birthday-card" data-area="informacion" data-name="Marcela Romero Hernández">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Marcela Romero Hernández" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">4 Dic</span><h2>Marcela Romero Hernández</h2><p>Coordinación General de Información y Vinculación</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Marco Antonio Sandoval López">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1107.jpg" alt="Marco Antonio Sandoval López" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">9 Nov</span><h2>Marco Antonio Sandoval López</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="informacion" data-name="Daniela Itzel Cortés Cruz">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Daniela Itzel Cortés Cruz" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">5 Dic</span><h2>Daniela Itzel Cortés Cruz</h2><p>Coordinación General de Información y Vinculación</p></div>
                 </article>
-                <article class="birthday-card" data-area="informacion" data-name="Sergio Abelardo Acevedo Vallejos">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/933.jpg" alt="Sergio Abelardo Acevedo Vallejos" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">13 Nov</span><h2>Sergio Abelardo Acevedo Vallejos</h2><p>Coordinación General de Información y Vinculación</p></div>
+                <article class="birthday-card" data-area="administracion" data-name="Metzli Montoya de la Cruz">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Metzli Montoya de la Cruz" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">5 Dic</span><h2>Metzli Montoya de la Cruz</h2><p>Unidad de Administración y Finanzas</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Owen Martín González de la Rosa">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1264.jpg" alt="Owen Martín González de la Rosa" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">13 Nov</span><h2>Owen Martín González de la Rosa</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Elizabeth Fernanda Cortés Paredes">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Elizabeth Fernanda Cortés Paredes" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">6 Dic</span><h2>Elizabeth Fernanda Cortés Paredes</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="financiera" data-name="Alejandro Juárez Carrera">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1511.jpg" alt="Alejandro Juárez Carrera" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">14 Nov</span><h2>Alejandro Juárez Carrera</h2><p>Vicepresidencia Financiera</p></div>
+                <article class="birthday-card" data-area="estudios" data-name="Claudia Rivera García">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Claudia Rivera García" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">7 Dic</span><h2>Claudia Rivera García</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
                 </article>
-                <article class="birthday-card" data-area="administracion" data-name="Ignacio Alejandro Ramírez Valdez">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1639.jpg" alt="Ignacio Alejandro Ramírez Valdez" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">15 Nov</span><h2>Ignacio Alejandro Ramírez Valdez</h2><p>Unidad de Administración y Finanzas</p></div>
+                <article class="birthday-card" data-area="estudios" data-name="José Manuel Silva Cabrera">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="José Manuel Silva Cabrera" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">7 Dic</span><h2>José Manuel Silva Cabrera</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
                 </article>
-                <article class="birthday-card" data-area="financiera" data-name="Anahí Montserrat Revilla Antonio">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1394.jpg" alt="Anahí Montserrat Revilla Antonio" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">16 Nov</span><h2>Anahí Montserrat Revilla Antonio</h2><p>Vicepresidencia Financiera</p></div>
+                <article class="birthday-card" data-area="estudios" data-name="Carlos Alberto Ramírez Gallardo">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Carlos Alberto Ramírez Gallardo" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">8 Dic</span><h2>Carlos Alberto Ramírez Gallardo</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
                 </article>
-                <article class="birthday-card" data-area="informacion" data-name="Edmundo Arturo González Servín">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/691.jpg" alt="Edmundo Arturo González Servín" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">20 Nov</span><h2>Edmundo Arturo González Servín</h2><p>Coordinación General de Información y Vinculación</p></div>
+                <article class="birthday-card" data-area="informacion" data-name="Álvaro Cruz García">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Álvaro Cruz García" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">9 Dic</span><h2>Álvaro Cruz García</h2><p>Coordinación General de Información y Vinculación</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Juan Pablo Amézquita Díaz">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1161.jpg" alt="Juan Pablo Amézquita Díaz" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">21 Nov</span><h2>Juan Pablo Amézquita Díaz</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Víctor Manuel Negrete Fernández">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Víctor Manuel Negrete Fernández" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">10 Dic</span><h2>Víctor Manuel Negrete Fernández</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="financiera" data-name="Lizeth Alejandra Reyes Valencia">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1626.jpg" alt="Lizeth Alejandra Reyes Valencia" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">21 Nov</span><h2>Lizeth Alejandra Reyes Valencia</h2><p>Vicepresidencia Financiera</p></div>
+                <article class="birthday-card" data-area="juridica" data-name="Berenice Ochoa Campos">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Berenice Ochoa Campos" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">10 Dic</span><h2>Berenice Ochoa Campos</h2><p>Vicepresidencia de Jurídica</p></div>
                 </article>
-                <article class="birthday-card" data-area="presidencia" data-name="Jorge Torres Rodríguez">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/854.jpg" alt="Jorge Torres Rodríguez" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">21 Nov</span><h2>Jorge Torres Rodríguez</h2><p>Presidencia</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Fabián Molina Rivera">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Fabián Molina Rivera" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">11 Dic</span><h2>Fabián Molina Rivera</h2><p>Vicepresidencia Financiera</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Daniela Fernanda Juárez de la Cruz">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1593.jpg" alt="Daniela Fernanda Juárez de la Cruz" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">24 Nov</span><h2>Daniela Fernanda Juárez de la Cruz</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="informacion" data-name="Juan Manuel Saldívar Amaro">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Juan Manuel Saldívar Amaro" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">13 Dic</span><h2>Juan Manuel Saldívar Amaro</h2><p>Coordinación General de Información y Vinculación</p></div>
                 </article>
-                <article class="birthday-card" data-area="administracion" data-name="Karen Nayely Flores Muciño">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1097.jpg" alt="Karen Nayely Flores Muciño" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">25 Nov</span><h2>Karen Nayely Flores Muciño</h2><p>Unidad de Administración y Finanzas</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Mireya Cervantes Ramírez">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Mireya Cervantes Ramírez" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">14 Dic</span><h2>Mireya Cervantes Ramírez</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="administracion" data-name="Salvador Guerrero Mendoza">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/841.jpg" alt="Salvador Guerrero Mendoza" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">26 Nov</span><h2>Salvador Guerrero Mendoza</h2><p>Unidad de Administración y Finanzas</p></div>
+                <article class="birthday-card" data-area="operaciones" data-name="Cristina Cisneros Valencia">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Cristina Cisneros Valencia" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">14 Dic</span><h2>Cristina Cisneros Valencia</h2><p>Vicepresidencia de Operaciones</p></div>
                 </article>
-                <article class="birthday-card" data-area="juridica" data-name="Miguel Ángel Ugalde Hernández">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1137.jpg" alt="Miguel Ángel Ugalde Hernández" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">26 Nov</span><h2>Miguel Ángel Ugalde Hernández</h2><p>Vicepresidencia de Jurídica</p></div>
+                <article class="birthday-card" data-area="informacion" data-name="Erika Gabriela Cervantes Zenteno">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Erika Gabriela Cervantes Zenteno" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">15 Dic</span><h2>Erika Gabriela Cervantes Zenteno</h2><p>Coordinación General de Información y Vinculación</p></div>
                 </article>
-                <article class="birthday-card" data-area="operaciones" data-name="Miguel Ángel Rodríguez Andrade">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1625.jpg" alt="Miguel Ángel Rodríguez Andrade" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">29 Nov</span><h2>Miguel Ángel Rodríguez Andrade</h2><p>Vicepresidencia de Operaciones</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Santiago Alberico Lezama">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Santiago Alberico Lezama" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">15 Dic</span><h2>Santiago Alberico Lezama</h2><p>Vicepresidencia Financiera</p></div>
                 </article>
-                <article class="birthday-card" data-area="administracion" data-name="Miguel Ángel de León Bustamante">
-                    <img class="birthday-avatar" src="img/fotos/cumpleanos/1459.jpg" alt="Miguel Ángel de León Bustamante" width="96" height="96">
-                    <div class="birthday-card__body"><span class="birthday-date">29 Nov</span><h2>Miguel Ángel de León Bustamante</h2><p>Unidad de Administración y Finanzas</p></div>
+                <article class="birthday-card" data-area="financiera" data-name="Ángel Moisés González Corrales">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Ángel Moisés González Corrales" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">15 Dic</span><h2>Ángel Moisés González Corrales</h2><p>Vicepresidencia Financiera</p></div>
+                </article>
+                <article class="birthday-card" data-area="operaciones" data-name="Eduardo Flores Cruz">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Eduardo Flores Cruz" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">16 Dic</span><h2>Eduardo Flores Cruz</h2><p>Vicepresidencia de Operaciones</p></div>
+                </article>
+                <article class="birthday-card" data-area="operaciones" data-name="Sandra Berenice Aguilar Silva">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Sandra Berenice Aguilar Silva" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">17 Dic</span><h2>Sandra Berenice Aguilar Silva</h2><p>Vicepresidencia de Operaciones</p></div>
+                </article>
+                <article class="birthday-card" data-area="juridica" data-name="José Antonio Franco Tlatempa">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="José Antonio Franco Tlatempa" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">17 Dic</span><h2>José Antonio Franco Tlatempa</h2><p>Vicepresidencia de Jurídica</p></div>
+                </article>
+                <article class="birthday-card" data-area="estudios" data-name="Cecilia Nayeli Flores Sandoval">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Cecilia Nayeli Flores Sandoval" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">18 Dic</span><h2>Cecilia Nayeli Flores Sandoval</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
+                </article>
+                <article class="birthday-card" data-area="informacion" data-name="Ixchel Lorelei Luna Agatón">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Ixchel Lorelei Luna Agatón" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">19 Dic</span><h2>Ixchel Lorelei Luna Agatón</h2><p>Coordinación General de Información y Vinculación</p></div>
+                </article>
+                <article class="birthday-card" data-area="administracion" data-name="Gilberto Antonio Solís Méndez">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Gilberto Antonio Solís Méndez" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">21 Dic</span><h2>Gilberto Antonio Solís Méndez</h2><p>Unidad de Administración y Finanzas</p></div>
+                </article>
+                <article class="birthday-card" data-area="juridica" data-name="Noemí Rosas Perales">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Noemí Rosas Perales" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">22 Dic</span><h2>Noemí Rosas Perales</h2><p>Vicepresidencia de Jurídica</p></div>
+                </article>
+                <article class="birthday-card" data-area="estudios" data-name="Rebeca Alicia Verduzco Gutiérrez">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Rebeca Alicia Verduzco Gutiérrez" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">23 Dic</span><h2>Rebeca Alicia Verduzco Gutiérrez</h2><p>Coordinación General de Estudios Económicos, Estadística y Proyectos Especiales</p></div>
+                </article>
+                <article class="birthday-card" data-area="informacion" data-name="Daniela Hernández Anaya">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Daniela Hernández Anaya" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">23 Dic</span><h2>Daniela Hernández Anaya</h2><p>Coordinación General de Información y Vinculación</p></div>
+                </article>
+                <article class="birthday-card" data-area="juridica" data-name="Paola Hernández Marín">
+                    <img class="birthday-avatar" src="img/fotos/cumpleanos/pendiente.svg" alt="Paola Hernández Marín" width="96" height="96">
+                    <div class="birthday-card__body"><span class="birthday-date">25 Dic</span><h2>Paola Hernández Marín</h2><p>Vicepresidencia de Jurídica</p></div>
                 </article>
             </div>
 
+            <!-- Mensaje que sale automáticamente cuando alguien busca y no hay resultados -->
             <p class="birthday-empty" id="birthday-empty" role="status" hidden>No se encontraron colaboradores.</p>
         </section>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
+    <!-- Si cambias el año, correo o links de aquí, acuérdate de cambiarlo también en las demás páginas HTML -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos reservados. 2026.</p>
@@ -196,6 +281,7 @@
         <p class="footer__whatsapp-row">Sigue el canal de CONSAR en WhatsApp: <a href="https://whatsapp.com/channel/0029VbD3v7bCsU9HXTioib1q" target="_blank" rel="noopener noreferrer" aria-label="Abrir canal de CONSAR en WhatsApp"><img src="img/icons/whatsapp.svg" alt="" aria-hidden="true"></a></p>
     </footer>
 
+    <!-- Scripts que hacen funcionar el menú y el buscador/filtros (no mover) -->
     <script src="js/logica.js?v=20260821-2"></script>
     <script src="js/cumpleanos.js?v=20260821"></script>
 </body>

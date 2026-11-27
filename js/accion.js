@@ -1,3 +1,9 @@
+// ============================================================
+// accion.js - Solo accion.html
+// Barra de progreso de lectura (#reading-progress-bar) segun el scroll del #action-article.
+// DISENO: color/alto de la barra se cambian en css/accion.css (no aqui).
+// ============================================================
+
 (() => {
   const article = document.querySelector("#action-article");
   const progressBar = document.querySelector("#reading-progress-bar");

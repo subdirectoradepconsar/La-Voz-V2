@@ -1,3 +1,10 @@
+// ============================================================
+// cumpleanos.js - Solo cumpleaños.html
+// Buscador (#birthday-search) + filtros por area (.filter-pill, data-filter)
+// sobre las tarjetas .birthday-card (data-area, data-name). Actualiza contador y mensaje vacio.
+// DISENO: para agregar un area nueva, agregar un boton con data-filter y tarjetas con data-area iguales.
+// ============================================================
+
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.querySelector('#birthday-search');
     const filterButtons = [...document.querySelectorAll('.filter-pill')];

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+    <!-- Google Analytics: mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -12,16 +13,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Conexión: proyectos, productos y contenidos de la comunidad CONSAR.">
     <meta name="theme-color" content="#7B2CBF">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Conexión</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; conexion.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/conexion.css?v=20261030-2">
 </head>
 <body class="page-conexion">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -49,19 +54,41 @@
             </div>
         </div>
     </header>
+    <!-- ================= CONTENIDO PRINCIPAL DE CONEXIÓN ================= -->
     <main id="contenido-principal">
+        <!-- Encabezado de la sección + aviso legal de arriba -->
         <section class="conexion-hero" aria-labelledby="conexion-title">
             <div class="conexion-container">
                 <p class="conexion-eyebrow">Comunidad CONSAR</p>
+                <!-- Título grande (su tamaño está aquí directo en font-size) -->
                 <h1 id="conexion-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">Tu espacio, tu brillo, tu estilo</h1>
+                <!-- Franja de aviso legal -->
                 <aside class="disclaimer" aria-label="Aviso importante">
                     <p>Espacio de difusión interna; los productos y servicios son responsabilidad de cada anunciante.</p>
                 </aside>
             </div>
         </section>
+
+        <!-- =========================================================================
+             TARJETAS DE EMPRENDIMIENTOS / ANUNCIANTES
+             =========================================================================
+             Cada <article class="bloque_vendedor ..."> ... </article> es UN anunciante.
+             - Para agregar un anunciante con 1 SOLA FOTO: copia una tarjeta sencilla (como ¡Ta-Dá! o Penny's Garden).
+             - Para agregar un anunciante con CARRUSEL DE VARIAS FOTOS: copia una que tenga
+               "carousel-container--multiple" (como Fuego Nuestro, Jhon Wings o Guauffles) y agrega o quita
+               bloques <figure class="carousel-slide">...</figure>.
+             - Qué cambias en cada tarjeta:
+                 1) La(s) foto(s) en src="img/conexion/..." (guárdalas en la carpeta img/conexion/)
+                 2) La categoría en <p class="card-label"> (ej. Sabores, Hogar y jardín, Creatividad)
+                 3) El título en <h2 class="titulo_vendedor">
+                 4) La descripción en <div class="descripcion_vendedor">
+                 5) Los datos de contacto en <ul class="contact-list"> (teléfono, Instagram, Facebook, ubicación)
+             OJO: no cambies las clases carousel-* porque js/conexion.js las usa para mover las fotos.
+             ========================================================================= -->
         <section class="conexion-content" aria-label="Proyectos y contenidos de la comunidad">
             <div class="conexion-container cards-grid">
                 <div class="conexion-community-list" aria-label="Publicaciones de la comunidad">
+                <!-- Tarjeta 1 (Institucional - 1 sola imagen) -->
                 <article class="bloque_vendedor bloque_vendedor--horizontal">
                     <div class="carousel-container media-seminario"><div class="carousel-track"><figure class="carousel-slide"><img src="img/conexion/LogoSeminarioConsar.png" alt="Identidad gráfica del Seminario CONSAR" loading="lazy"></figure></div></div>
                     <div class="texto_vendedor">
@@ -106,6 +133,7 @@
                         </div>
                     </div>
                 </article>
+                <!-- Tarjeta con CARRUSEL DE VARIAS FOTOS (ejemplo: 3 imágenes que giran solas y con flechas) -->
                 <article class="bloque_vendedor bloque_vendedor--horizontal">
                     <div class="carousel-container carousel-container--multiple media-salsas" data-carousel-status="1 / 3" role="region" aria-roledescription="carrusel" aria-label="Galería automática de salsas, 3 imágenes"><div class="carousel-track" tabindex="0"><figure class="carousel-slide carousel-slide--trim-sides" data-media-aspect="1.612"><img src="img/conexion/store3.webp?v=20260826-1" alt="Salsa macha Fuego Nuestro, variedad uno" loading="lazy"></figure><figure class="carousel-slide carousel-slide--trim-sides" data-media-aspect="1.612"><img src="img/conexion/store4.webp?v=20260826-1" alt="Salsa macha Fuego Nuestro, variedad dos" loading="lazy"></figure><figure class="carousel-slide carousel-slide--trim-sides" data-media-aspect="1.612"><img src="img/conexion/store5.webp?v=20260826-1" alt="Salsa macha Fuego Nuestro, variedad tres" loading="lazy"></figure></div><button class="carousel-control carousel-control--prev" type="button" aria-label="Ver imagen anterior de salsas">←</button><button class="carousel-control carousel-control--next" type="button" aria-label="Ver imagen siguiente de salsas">→</button></div>
                     <div class="texto_vendedor">
@@ -180,10 +208,12 @@
                         </div>
                     </div>
                 </article>
+                <!-- Aviso legal repetido al final de la lista -->
                 <aside class="disclaimer disclaimer--repeated" aria-label="Aviso importante">
                     <p>Espacio de difusión interna; los productos y servicios son responsabilidad de cada anunciante.</p>
                 </aside>
                 </div>
+                <!-- Tarjeta final de invitación para anunciarse (aquí cambias los correos si hiciera falta) -->
                 <aside class="contact-card" aria-labelledby="contact-title">
                     <div><p class="card-label">Participa</p><h2 id="contact-title">Este espacio también es para ti</h2><p>Comunícate con nosotros si deseas promocionar algún proyecto o contenido propio.</p></div>
                     <div class="contact-card__links"><a href="mailto:comunicacion_interna@consar.gob.mx">comunicacion_interna@consar.gob.mx <span aria-hidden="true">→</span></a><a href="mailto:harista@consar.gob.mx">harista@consar.gob.mx <span aria-hidden="true">→</span></a></div>
@@ -191,6 +221,7 @@
             </div>
         </section>
     </main>
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos reservados. 2026.</p>

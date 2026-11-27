@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+    <!-- Google Analytics: mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -13,17 +14,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Educación financiera para las juventudes: el tiempo como activo para construir su futuro.">
     <meta name="theme-color" content="#2C4E92">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Brújula</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; brujula.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/brujula.css?v=20260902-1">
 </head>
 
 <body class="page-brujula">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -55,44 +60,55 @@
         </div>
     </header>
 
+    <!-- ================= ARTÍCULO PRINCIPAL DE BRÚJULA ================= -->
     <main class="compass-main" id="contenido-principal">
         <article class="compass-article" aria-labelledby="compass-title">
+            <!-- Encabezado de la nota: etiquetita, título grande y subtítulo -->
             <header class="compass-article__header">
                 <p class="compass-kicker">Brújula · Educación financiera</p>
-                <h1 id="compass-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">La contabilidad da claridad de las decisiones.</h1>
-                <p class="compass-deck"><strong>Cada cifra cuenta para construir el futuro</strong> </p>
+                <!-- Título principal (su tamaño de letra está aquí directo en font-size) -->
+                <h1 id="compass-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">9 de diciembre | Día Internacional contra la Corrupción</h1>
+                <!-- Subtítulo -->
+                <p class="compass-deck"><strong>La integridad también construye bienestar</strong> </p>
             </header>
 
+            <!-- Tarjeta principal: texto a la izquierda, imagen y frase a la derecha -->
             <div class="compass-card">
               <div class="compass-layout">
+                <!-- COLUMNA IZQUIERDA: aquí va todo el texto del artículo.
+                     Cada <h2> es un subtítulo y cada <p> es un párrafo.
+                     Si quieres agregar otro punto, solo copia un par <h2> + <p> y pégalo abajo. -->
                 <div class="compass-copy">
-                    <p>El <strong>10 de noviembre</strong> conmemoramos el <strong>Día de la Contabilidad</strong>, una fecha que reconoce la importancia de la información financiera para la toma de decisiones responsables. En el ámbito financiero y previsional, la contabilidad nos ayuda a <strong>comprender</strong>nuestros recursos <strong>planificar</strong> nuestros gastos y <strong>construir</strong> una mayor estabilidad ecónomica.</p>
+                    <p>El <strong>9 de diciembre</strong> conmemoramos el <strong>Día Internacional contra la Corrupción</strong>, una fecha que nos invita a reflexionar sobre la importancia de la transparencia, la honestidad y la rendición de cuentas. Promover estos valores contribuye a fortalecer las instituciones, proteger los recursos públicos y generar confianza en la sociedad.</p>
 
-                    <h2>Organiza tus finanzas</h2>
-                    <p>Registrar tus ingresos y gastos te permite conocer mejor tu situación financiera, establecer prioridades y definir metas claras.</p>
+                    <h2>Actúa con integridad</h2>
+                    <p>La honestidad y la ética en nuestras acciones contribuyen a generar entornos de confianza y responsabilidad.</p>
 
-                    <h2>Toma decisiones informadas</h2>
-                    <p>LLevar un control de tus recursos ayuda a identificar oportunidades de ahorro y evitar gastos innecesarios.</p>
+                    <h2>Promueve la transparencia</h2>
+                    <p>El acceso a la información pública permite conocer cómo se toman las decisiones y cómo se administran los recursos.</p>
 
-                    <h2>Planea tu futuro</h2>
-                    <p>Consultar tu estado de cuenta, conocer tus aportaciones y considerar el ahorro voluntario son acciones que te ayudan a prepararte para el futuro.</p>
+                    <h2>Denuncia y previene</h2>
+                    <p>Identificar, rechazar y denunciar actos de corrupción contribuye a fortalecer las instituciones y proteger el interés público.</p>
 
-                    <h2>Revisa tu Cuenta Afore</h2>
-                    <p>Consultar tu estado de cuenta, conocer tus aportaciones y considerar el ahorro voluntario son acciones que te ayudan a prepararte para el futuro.</p>
+                    <h2>Fortalece la confianza ciudadana</h2>
+                    <p>Las instituciones transparentes y responsables promueven una relación más cercana con la ciudadanía y favorecen el ejercicio de sus derechos.</p>
 
-                    <h2>Cada cifra cuenta, cada decisión suma</h2>
-                    <p>La contabilidad va más allá de los números: es una herramienta para administrar mejor nuestros recursos, tomar decisiones conscientes y construir un futuro financiero más sólido.</p>
+                    <h2>La integridad es responsabilidad de todas y todos</h2>
+                    <p>Combatir la corrupción requiere compromiso, participación y responsabilidad. Promover una cultura de transparencia e integridad es fundamental para construir instituciones más confiables y una sociedad donde los recursos públicos se destinen al bienestar colectivo.</p>
 
                 </div>
 
+                <!-- COLUMNA DERECHA: ilustración del mes y frase destacada -->
                 <aside class="compass-aside" aria-label="Resumen visual del artículo">
+                    <!-- Imagen principal: cámbiala en src="..." (guárdala en img/brujula/) -->
                     <figure class="compass-visual">
-                        <img src="img/brujula/contabilidad.png" alt="Cerditos analizando gráficas financieras, calculadora y registros contables en un escritorio" loading="lazy">
+                        <img src="img/brujula/integridad.jpg" alt="Puerquito con una lista de verificación y un sobre marcado con la señal de prohibido, como símbolo de integridad" loading="lazy">
                     </figure>
 
+                    <!-- Frase / cita destacada debajo de la imagen -->
                     <blockquote class="compass-summary">
                         <span aria-hidden="true">“</span>
-                        <p>La contabilidad nos ayuda a entender el presente, organizar nuestros recursos y planear un mejor futuro.</p>
+                        <p>La transparencia, la integridad y la rendición de cuentas son pilares para construir instituciones confiables y fortalecer el bienestar de la sociedad.</p>
                     </blockquote>
                 </aside>
               </div>
@@ -100,6 +116,7 @@
         </article>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos reservados. 2026.</p>

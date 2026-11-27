@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+    <!-- Google Analytics: mide las visitas -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -12,17 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Jornadas FMF.">
     <meta name="theme-color" content="#4c0519">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Acción</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (DM Serif Display, Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; accion.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/accion.css?v=20261027-1">
 </head>
 
 <body class="page-accion">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -54,44 +59,57 @@
         </div>
     </header>
 
+    <!-- ================= ARTÍCULO PRINCIPAL DE ACCIÓN ================= -->
     <main class="action-main" id="contenido-principal">
         <article class="action-article" id="action-article" aria-labelledby="action-title">
+            <!-- Encabezado de la nota: etiquetita de arriba, título grande y subtítulo -->
             <header class="action-article__header">
                 <p class="action-kicker">Acción · CONSAR</p>
-                <h1 id="action-title" style="font-size: clamp(44px, 6vw, 62px);">Feria de Afores 2026</h1>
-                <p class="action-deck">Planificación financiera y retiro</p>
+                <!-- Título principal (su tamaño está aquí directo en font-size) -->
+                <h1 id="action-title" style="font-size: clamp(44px, 6vw, 62px);">Feria de Afores 2026 Monterrey, Nuevo León</h1>
+                <!-- Subtítulo / bajada -->
+                <p class="action-deck">Servicios y orientación para el ahorro para el retiro</p>
             </header>
 
+            <!-- Tarjeta blanca que envuelve el texto (izquierda) y la foto/cita (derecha) -->
             <div class="action-card">
             <div class="action-layout">
+                <!-- COLUMNA IZQUIERDA: párrafos de la nota. Usa <strong>...</strong> para poner palabras en negritas -->
                 <div class="action-copy">
-                    <p class="action-lead">La <strong>Feria de Afores 2026 CDMX</strong>, realizada del 8 al 12 de octubre  en la explanada de la alcaldía Iztacalco concluyó con gran éxito al registrar <strong>62,799 interacciones</strong>. Durante cinco días, se acercaron, servicios, información, y orientación sobre el ahorro para el retiro a personas trabajadoras, pensionadas, jovénes y trabajadores independientes. Además, participaron todas las Afores y más de 15 instituciones y dependencias, mientras las conferencias y actividades reunieron a más de 2 mil asistentes.</p>
+                    <!-- Primer párrafo (lleva un estilo un poquito más grande por la clase action-lead) -->
+                    <p class="action-lead">La <strong>Feria de Afores 2026 en Monterrey, Nuevo León</strong>, realizada del 20 al 22 de noviembre, concluyó con éxito al registrar <strong>13,826 interacciones</strong>. Durante tres días, se acercaron servicios, trámites, asesoría y orientación sobre el Sistema de Ahorro para el Retiro a las y los trabajadores de la entidad. En esta edición participaron las diez Afores y siete instituciones públicas, ofreciendo atención directa en temas como localización de la cuenta Afore, actualización de datos, expediente de identificación, semanas cotizadas y aportaciones voluntarias.</p>
 
-                    <aside class="action-stat" aria-label="Cifra demográfica destacada y proyección de la población mexicana de 60 años y más">
-                        <span>La CONSAR fortaleció sus alianzas con Uber, DiDi y Stori para impulsar la educación previsional entre distintos sectores de la población.</span>
+                    <!-- Recuadro destacado (dato importante o frase clave en medio de la nota) -->
+                    <aside class="action-stat" aria-label="Mensaje destacado sobre el acercamiento de los servicios del SAR en Monterrey">
+                        <span>La CONSAR fortaleció el acercamiento de los servicios del SAR a la población regiomontana, promoviendo el acceso a información confiable y el ejercicio de los derechos de las personas trabajadoras en materia de ahorro para el retiro.</span>
                     </aside>
 
-                    <p><strong>Agradecemos a todas y todos los trabajadores de la CONSAR por su esfuerzo,</strong> compromiso y dedicación, así como por el trabajo en equipo que hizo posible la realización de este importante evento. Gracias a la participación y colaboración de cada área, logramos acercar la educación previsional a miles de personas y contribuir a que más mexicanas y mexicanos cuenten con información y herramientas para tomar mejores decisiones sobre su ahorro para el retiro.</p>
+                    <!-- Segundo párrafo (si necesitas más párrafos, copia y pega otra etiqueta <p>...</p> aquí abajo) -->
+                    <p><strong>Agradecemos a las instituciones participantes, las autoridades del Gobierno de Monterrey, las Afores y al personal de la CONSAR por su esfuerzo,</strong> compromiso y colaboración, que hicieron posible la realización de este importante evento. Gracias al trabajo en equipo, logramos acercar los servicios del Sistema de Ahorro para el Retiro a miles de personas y contribuir a fortalecer la educación previsional, para que más trabajadoras y trabajadores conozcan, administren y aprovechen mejor los recursos destinados a su retiro.</p>
                 </div>
 
+                <!-- COLUMNA DERECHA: tarjeta con la foto del evento + frase destacada abajo -->
                 <aside class="action-aside" aria-label="Contenido destacado de CONSAR">
                     <article class="action-media-card" aria-labelledby="seminario-video-title">
+                        <!-- Foto del evento: cambia la ruta en src="..." (guarda la imagen en img/ o img/accion/) -->
                         <div class="action-media-card__video">
-                            <img src="img/feria-afores-cdmx-2026.jpg" alt="Conversatorio de la séptima sesión del Seminario CONSAR sobre transición demográfica y el futuro del retiro" width="1517" height="1038">
+                            <img src="img/feria-afores-monterrey-2026.jpg" alt="Personal de la CONSAR atiende a una persona en la Feria de Afores 2026 en Monterrey" width="1024" height="682">
                         </div>
+                        <!-- Pie de foto: etiqueta, fecha, título y descripción corta -->
                         <div class="action-media-card__content">
                             <div class="action-media-card__meta">
-                                <p class="action-media-card__badge">Feria de Afores CDMX 2026</p>
-                                <time class="action-media-card__date" datetime="2026-08-24">8 de octubre, 2026</time>
+                                <p class="action-media-card__badge">Feria de Afores Monterrey 2026</p>
+                                <time class="action-media-card__date" datetime="2026-11-20">20 de noviembre, 2026</time>
                             </div>
-                            <h2 id="seminario-video-title">CONSAR en la Explanada de la Alcaldía Iztacalco.</h2>
-                            <p>¡Gracias a las Afores, instituciones y personal que nos acompañaron para promover el ahorro para el retiro y los derechos laborales!.</p>
+                            <h2 id="seminario-video-title">CONSAR en Monterrey, Nuevo León.</h2>
+                            <p>¡Gracias a las Afores, instituciones, autoridades y personal que nos acompañaron para acercar los servicios del SAR y promover el ahorro para el retiro!</p>
 
                         </div>
                     </article>
+                    <!-- Frase / cita de cierre con comillas grandes -->
                     <blockquote class="action-summary">
                         <span aria-hidden="true">“</span>
-                        <p>Conocer cómo está cambiando México nos permite prepararnos para los retos del retiro del mañana.</p>
+                        <p>Acercar la educación previsional a más personas es impulsar decisiones informadas para el futuro.</p>
                     </blockquote>
                 </aside>
             </div>
@@ -99,6 +117,7 @@
         </article>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos reservados. 2026.</p>

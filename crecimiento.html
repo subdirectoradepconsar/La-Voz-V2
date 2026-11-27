@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+    <!-- Google Analytics: mide las visitas, no le muevas nada -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C08WHWTTN7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -11,21 +12,25 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="El servicio público: una labor técnica, ética, democrática y humana.">
+    <meta name="description" content="Cerrar el año también significa cuidar de ti: reconocer lo vivido, agradecer los avances y darte tiempo para descansar.">
     <meta name="theme-color" content="#63b947">
+    <!-- Nombre de la pestaña del navegador -->
     <title>La Voz | Crecimiento</title>
     <link rel="icon" href="img/favicon_la_voz.webp" type="image/webp">
+    <!-- Tipos de letra de Google Fonts (Outfit y Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet">
+    <!-- Archivos de diseño (CSS): style.css es barra/footer global; crecimiento.css es el diseño de esta página -->
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/style.css?v=20260901-2">
     <link rel="stylesheet" href="css/crecimiento.css?v=20260902-1">
 </head>
 
 <body class="page-crecimiento">
+    <!-- ================= BARRA DE ARRIBA (LOGO, MENÚ Y REDES) ================= -->
     <header class="header">
         <div class="header__container">
             <a class="header__logo" href="index.html" aria-label="Ir al inicio de La Voz">
@@ -65,61 +70,68 @@
         </div>
     </header>
 
+    <!-- ================= CONTENIDO PRINCIPAL DE CRECIMIENTO ================= -->
     <main class="growth-main" id="contenido-principal">
         <div class="growth-container">
             <div class="growth-layout">
+                <!-- TARJETA PRINCIPAL DE ARRIBA (introducción + imagen grande a la derecha) -->
                 <article class="editorial-card" aria-labelledby="growth-title">
                     <div class="editorial-card__content">
+                        <!-- Etiquetita de arriba -->
                         <p class="growth-eyebrow">Formación y crecimiento</p>
-                        <h1 id="growth-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">Cuidar tu salud mental también es avanzar</h1>
-                        <p class="growth-badge">Tu bienestar emocional importa tanto como tus responsabilidades diarias.</p>
-                        <p class="growth-intro">En nuestra vida cotidiana enfrentamos situaciones que pueden generar estrés, preocupación o cansancio emocional. Por eso, dedicar tiempo a nuestra salud mental es fundamental para mantener el equilibrio, fortalecer nuestras relaciones y afrontar los retos con mayor claridad. Cuidarnos también significa reconocer nuestras emociones y darles la importancia que merecen.</p>
+                        <!-- Título grande (su tamaño está aquí directo en font-size) -->
+                        <h1 id="growth-title" style="font-size: clamp(4.4rem, 6vw, 6.2rem);">Cerrar el año también significa cuidar de ti</h1>
+                        <!-- Frase resaltada en cajita de color -->
+                        <p class="growth-badge">Reconocer lo que has vivido, agradecer tus avances y darte tiempo para descansar también es parte de tu crecimiento.</p>
+                        <!-- Párrafo de introducción -->
+                        <p class="growth-intro">Diciembre suele ser una época de celebraciones, reuniones, pendientes y reflexiones sobre lo que vivimos durante el año. Entre las responsabilidades laborales, personales y familiares, es importante recordar que nuestro bienestar también merece atención. Hacer una pausa, reconocer nuestros logros y permitirnos descansar nos ayuda a cerrar el año con mayor tranquilidad y comenzar uno nuevo con una perspectiva más positiva.</p>
                     </div>
+                    <!-- Imagen principal del artículo: cámbiala en src="..." (guárdala en img/crecimiento/) -->
                     <figure class="editorial-figure">
-                        <img src="img/crecimiento/salud_mental.png"
-                            alt="Personajes CONSAR conversando en una sesión de apoyo psicológico y salud mental" loading="eager">
+                        <img src="img/crecimiento/compras-navidenas.jpg"
+                            alt="Puerquito revisando una lista de pendientes junto a regalos, una alcancía y bolsas de compras navideñas" loading="eager">
                     </figure>
                 </article>
 
-                <section class="growth-pillars" aria-label="Claves para cuidar nuestra salud mental">
+                <!-- BLOQUES / TARJETAS DE ABAJO (cada <article class="pillar-card"> es una tarjeta).
+                     Si quieres agregar o quitar una tarjeta, copia o borra desde <article> hasta </article>. -->
+                <section class="growth-pillars" aria-label="Claves para cerrar el año con bienestar">
+                    <!-- Tarjeta 1: texto normal -->
                     <article class="pillar-card">
-                        <p class="pillar-label">Bienestar emocional</p>
-                        <h2>Escucharte también es una forma de cuidarte</h2>
-                        <p>Las responsabilidades personales y laborales pueden ocupar gran parte de nuestro tiempo. Reconocer cómo nos sentimos nos ayuda a identificar cuándo necesitamos descansar, hacer una pausa o buscar apoyo.
-                            Prestar atención a nuestras emociones nos permite tomar decisiones más conscientes y cuidar nuestro bienestar.
-                        </p>
+                        <p class="pillar-label">REFLEXIÓN PERSONAL</p>
+                        <h2>Reconoce lo que has logrado</h2>
+                        <p>A veces nos enfocamos tanto en lo que nos falta por hacer que olvidamos reconocer nuestros avances. Reflexionar sobre las experiencias, aprendizajes y retos que superamos durante el año nos permite valorar nuestro esfuerzo y fortalecer nuestra confianza.</p>
+                        <p>No todo tiene que ser perfecto para que haya sido un año de crecimiento.</p>
 
                     </article>
 
+                    <!-- Tarjeta 2: texto. Si esta nota lleva viñetas, agrega una lista <ul> y cada <li> es un punto. -->
                     <article class="pillar-card">
-                        <p class="pillar-label">Salud mental</p>
-                        <h2>Ignorar tu bienestar también puede tener consecuencias</h2>
-                        <p>Descuidar nuestra salud mental puede contribuir a:</p>
-                        <ul class="dimensions-list">
-                            <li><span>Mayor estrés y dificultad para concentrarnos.</span></li>
-                            <li><span>Cansancio emocional y problemas de descanso.</span></li>
-                            <li><span>Dificultades en nuestras relaciones personales y laborales.</span></li>
-                            <li><span>Menor capacidad para afrontar los retos cotidianos.</span></li>
-                        </ul>
-                        <p style="margin-top: 3rem;">Cuidar nuestra salud mental no significa tener todo bajo control, sino aprender a reconocer nuestras necesidades y atenderlas oportunamente.</p>
+                        <p class="pillar-label">DESCANSO Y BIENESTAR</p>
+                        <h2>Descansar también es una forma de avanzar</h2>
+                        <p>Las fiestas decembrinas pueden traer consigo compromisos, gastos, actividades y expectativas que generan cansancio o estrés. Respetar nuestros tiempos, establecer límites y disfrutar de momentos de descanso es fundamental para cuidar nuestro bienestar físico y emocional.</p>
+                        <p>Darnos tiempo para descansar no significa dejar de avanzar, sino recuperar energía para continuar.</p>
                     </article>
 
+                    <!-- Tarjeta 3 (con color de acento por la clase pillar-card--accent): lista numerada (1, 2, 3...) + frase final -->
                     <article class="pillar-card pillar-card--accent">
-                        <p class="pillar-label">Ponlo en práctica</p>
-                        <h2>Tres formas de cuidar tu salud mental</h2>
+                        <p class="pillar-label">PONLO EN PRÁCTICA</p>
+                        <h2>Tres formas de cerrar el año con bienestar</h2>
+                        <!-- Lista numerada: cada <li> es un paso; lo que va en <strong> sale en negritas y lo de <span> es la explicación -->
                         <ol class="learning-steps">
-                            <li><strong>Dedica tiempo a ti.</strong><span>Realiza actividades que disfrutes, descansa y date momentos para desconectarte de tus pendientes.</span></li>
-                            <li><strong>Aprende a establecer límites.</strong><span>Organiza tus actividades, respeta tus tiempos de descanso y reconoce que no puedes atender todo al mismo tiempo.</span></li>
-                            <li><strong>Habla y busca apoyo.</strong><span>Compartir lo que sientes con personas de confianza o acudir con un profesional puede ayudarte a cuidar tu bienestar emocional.</span></li>
+                            <li><strong>Reconoce tus logros.</strong><span>Identifica los objetivos que alcanzaste, los aprendizajes que obtuviste y las dificultades que lograste superar durante el año.</span></li>
+                            <li><strong>Prioriza tu bienestar.</strong><span>Dedica tiempo a descansar, convivir con las personas que quieres y realizar actividades que te hagan sentir bien, sin exigirte demasiado.</span></li>
+                            <li><strong>Establece metas realistas.</strong><span>Piensa en aquello que deseas mejorar el próximo año y plantea objetivos alcanzables que contribuyan a tu crecimiento personal y profesional.</span></li>
                         </ol>
-                        <p class="growth-badge growth-badge--closing">Cuidar tu salud mental comienza con pequeñas acciones. Escucharte, respetar tus necesidades y pedir ayuda cuando lo requieras también son formas de seguir adelante.
-                        </p>
+                        <!-- Cajita de cierre al final de la tarjeta -->
+                        <p class="growth-badge growth-badge--closing">Cerrar el año no significa tener todas las respuestas ni cumplir cada objetivo. También es reconocer lo que aprendimos, valorar nuestro camino y permitirnos comenzar de nuevo. Tu bienestar, tus aprendizajes y tu tranquilidad también cuentan.</p>
                     </article>
                 </section>
             </div>
         </div>
     </main>
 
+    <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
     <footer class="footer">
         <div class="footer__inner">
             <p class="footer__texto2">© Comisión Nacional del Sistema de Ahorro para el Retiro. Todos los derechos

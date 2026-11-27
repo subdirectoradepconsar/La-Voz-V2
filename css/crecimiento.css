@@ -1,3 +1,13 @@
+/* ==========================================================================
+   DISEÑO DE LA PÁGINA CRECIMIENTO (crecimiento.html)
+   Aquí se mueven colores verdes, tipos de letra, tamaño de las tarjetas y
+   la vista en celular.
+   ========================================================================== */
+
+/* PALETA DE COLORES Y TIPOGRAFÍAS DE CRECIMIENTO
+   Cambia --growth-primary (y --growth-primary-rgb) y --growth-accent para
+   cambiar el verde de toda la página. Cambia --growth-font-body / --growth-font-heading
+   para cambiar el tipo de letra. */
 :root {
     --growth-bg: #f9fafb;
     --growth-surface: #ffffff;
@@ -47,7 +57,12 @@
 .page-crecimiento .navegacion__enlace:hover { color: #fff; background: rgb(255 255 255 / 7%); }
 .page-crecimiento .navegacion__enlace--activo { color: #fff; background: rgb(255 255 255 / 16%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%); }
 
-/* Composición editorial */
+/* Composición editorial (2 columnas: tarjeta grande fija a la izquierda y tarjetas de contenido a la derecha)
+   - .editorial-card: tarjeta principal de la izquierda (intro + imagen)
+   - .pillar-card: tarjetas de la derecha
+   - .dimensions-list: lista con rombos (◆)
+   - .learning-steps: lista numerada con circulitos verdes (1, 2, 3...)
+   - .pillar-card--accent: tarjeta resaltada con fondo verdoso suave */
 .growth-main { padding: clamp(4rem, 7vw, 7rem) 0 clamp(6rem, 9vw, 10rem); }
 .growth-container { width: min(calc(100% - 3.2rem), var(--growth-container)); margin-inline: auto; }
 .growth-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(36rem, .82fr); gap: 2.4rem; align-items: start; }
@@ -130,6 +145,9 @@
     .page-crecimiento *, .page-crecimiento *::before, .page-crecimiento *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+/* ================= TAMAÑOS FINALES DE LETRA =================
+   OJO: estos tamaños de aquí abajo son los que REALMENTE mandan en pantalla
+   (le ganan a los de arriba). Si quieres agrandar o achicar textos o títulos, muévelo AQUÍ. */
 /* Escala de legibilidad: +30% */
 .growth-eyebrow, .pillar-label { font-size: 1.4rem; }
 .page-crecimiento h1 { font-size: clamp(4.4rem, 6vw, 6.2rem); }

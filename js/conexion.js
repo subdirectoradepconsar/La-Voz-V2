@@ -1,3 +1,11 @@
+// ============================================================
+// conexion.js - Solo conexion.html
+// Carruseles de imagenes (.carousel-container--multiple): flechas, teclado, swipe,
+// autoplay cada 5 s (AUTOPLAY_DELAY), pausa si no es visible o hay foco/puntero.
+// Tambien ajusta la proporcion de imagen (--media-aspect o data-media-aspect en el slide).
+// DISENO: velocidad = AUTOPLAY_DELAY (ms). Tamanos/estilos en css/conexion.css.
+// ============================================================
+
 (() => {
     const AUTOPLAY_DELAY = 5000;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

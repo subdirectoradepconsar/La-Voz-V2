@@ -1,18 +1,29 @@
+/* ==========================================================================
+   DISEÑO DE LA PORTADA / INICIO (index.html)
+   Aquí se mueven todos los colores, tipos de letra, tamaños, animaciones y
+   acomodo en celular de la página de inicio (incluyendo su barra de arriba,
+   el pie de página y la ventanita emergente de cumpleaños).
+   ========================================================================== */
+
+/* PALETA DE COLORES Y TIPOGRAFÍAS DE LA PORTADA
+   Cambia los colores aquí arriba y se actualizan automáticamente en toda la portada.
+   Si quieres cambiar el tipo de letra, cambia --index-font-body o --index-font-heading
+   (y recuerda cargar esa fuente en Google Fonts dentro de index.html). */
 :root {
-    --index-bg: #f8fafc;
-    --index-surface: #ffffff;
-    --index-navy: #08192d;
-    --index-navy-soft: #102a48;
-    --index-text: #0f172a;
-    --index-muted: #64748b;
-    --index-teal: #0f9f8f;
-    --index-teal-dark: #087d71;
-    --index-teal-soft: #e7f7f4;
+    --index-bg: #f8fafc;          /* Fondo general de la página */
+    --index-surface: #ffffff;     /* Blanco de tarjetas/superficies */
+    --index-navy: #08192d;        /* Azul marino de la barra de arriba y botón del modal */
+    --index-navy-soft: #102a48;   /* Azul marino al pasar el mouse */
+    --index-text: #0f172a;        /* Color del texto principal (mes grande y títulos) */
+    --index-muted: #64748b;       /* Color de textos secundarios (ej. "Edición") */
+    --index-teal: #0f9f8f;        /* Color principal de acento (verde turquesa) */
+    --index-teal-dark: #087d71;   /* Turquesa más oscuro para contrastes y textos */
+    --index-teal-soft: #e7f7f4;   /* Turquesa muy clarito para etiquetas/fondos */
     --index-border: rgb(15 23 42 / 7%);
-    --index-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
-    --index-font-heading: "Outfit", system-ui, sans-serif;
+    --index-font-body: "Plus Jakarta Sans", system-ui, sans-serif;   /* Letra de textos y botones */
+    --index-font-heading: "Outfit", system-ui, sans-serif;           /* Letra del título grande (MES) */
     --index-ease: cubic-bezier(.16, 1, .3, 1);
-    --index-container: 1280px;
+    --index-container: 1280px;    /* Ancho máximo del recuadro central */
 }
 
 html { box-sizing: border-box; font-size: 62.5%; }
@@ -45,7 +56,10 @@ img { max-width: 100%; }
 .navegacion__enlace:hover::after, .navegacion__enlace:focus-visible::after { right: 1rem; left: 1rem; width: auto; transform: scaleX(1); }
 .hamburger { display: none; }
 
-/* Hero Showcase */
+/* Hero Showcase (tarjeta central con las dos ilustraciones, el mes y el botón de festejados)
+   - .hero-visual--character / --toy: posición, tamaño máximo y animación flotante de las 2 imágenes laterales
+   - .hero-copy h1: tamaño del mes grande (Diciembre)
+   - .birthday-cta: colores y tamaño del botón "Conoce a los festejados" */
 .main-content { flex: 1 1 auto; min-height: 0; width: 100%; padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: center; }
 .hero-showcase { isolation: isolate; position: relative; width: min(100%, var(--index-container)); height: 100%; max-height: 62rem; min-height: 0; padding: clamp(2rem, 4vh, 4rem) clamp(3rem, 5vw, 6rem); display: grid; grid-template-columns: minmax(24rem, .9fr) minmax(36rem, 1.2fr) minmax(22rem, .8fr); align-items: center; gap: clamp(1rem, 2vw, 3rem); overflow: hidden; background: linear-gradient(145deg, #ffffff 0%, #fbfefd 58%, #f2faf8 100%); border: 1px solid var(--index-border); border-radius: 2.4rem; box-shadow: 0 28px 60px -28px rgb(15 23 42 / 17%), 0 8px 24px -12px rgb(15 23 42 / 7%); animation: hero-enter .9s var(--index-ease) both; }
 .hero-showcase::before { content: ""; position: absolute; inset: 1.2rem; z-index: -1; pointer-events: none; border: 1px solid rgb(15 159 143 / 7%); border-radius: 1.8rem; }
@@ -92,7 +106,8 @@ img { max-width: 100%; }
 .footer a:hover { color: var(--index-teal-dark); }
 .footer a img { width: 2.5rem; height: 2.5rem; filter: brightness(0) saturate(100%) invert(37%) sepia(14%) saturate(698%) hue-rotate(176deg) brightness(94%); }
 
-/* Modal de cumpleaños */
+/* Modal de cumpleaños (ventanita que salta al picar "Conoce a los festejados" + colores del confeti)
+   OJO: no renombres .is-open porque js/index.js la usa para abrir y cerrar el modal */
 .birthday-modal { position: fixed; inset: 0; z-index: 10000; padding: 2rem; display: grid; place-items: center; visibility: hidden; opacity: 0; background: rgb(8 25 45 / 72%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity .3s ease, visibility .3s; }
 .birthday-modal.is-open { visibility: visible; opacity: 1; }
 .birthday-modal__dialog { position: relative; width: min(100%, 52rem); padding: clamp(3.2rem, 6vw, 5rem); text-align: center; background: linear-gradient(145deg, #fff, #f5fcfa); border: 1px solid rgb(255 255 255 / 55%); border-radius: 2.4rem; box-shadow: 0 30px 90px rgb(3 12 24 / 38%); transform: translateY(16px) scale(.97); transition: transform .45s var(--index-ease); }
@@ -114,6 +129,12 @@ img { max-width: 100%; }
 .confetti i:nth-child(1) { left: 8%; animation-delay: .05s; }.confetti i:nth-child(2) { left: 16%; animation-delay: .6s; }.confetti i:nth-child(3) { left: 25%; animation-delay: 1.1s; }.confetti i:nth-child(4) { left: 34%; animation-delay: .3s; }.confetti i:nth-child(5) { left: 43%; animation-delay: 1.4s; }.confetti i:nth-child(6) { left: 52%; animation-delay: .15s; }.confetti i:nth-child(7) { left: 61%; animation-delay: .8s; }.confetti i:nth-child(8) { left: 69%; animation-delay: 1.6s; }.confetti i:nth-child(9) { left: 77%; animation-delay: .45s; }.confetti i:nth-child(10) { left: 84%; animation-delay: 1.2s; }.confetti i:nth-child(11) { left: 91%; animation-delay: .2s; }.confetti i:nth-child(12) { left: 96%; animation-delay: 1.8s; }
 @keyframes confetti-fall { 0% { opacity: 0; transform: translate3d(0,-4vh,0) rotate(0); } 12% { opacity: 1; } 100% { opacity: .8; transform: translate3d(4rem,110vh,0) rotate(540deg); } }
 
+/* ================= DISEÑO RESPONSIVE (TABLET Y CELULAR) =================
+   Aquí se acomoda todo cuando la pantalla es más chica:
+   - 1080px: laptops chicas / tablets horizontales
+   - 820px: tablets (el texto pasa arriba y las 2 ilustraciones abajo)
+   - 768px: celulares (aparece el botón hamburguesa)
+   - 480px y 360px: celulares chicos */
 @media (max-width: 1080px) {
     .header__container { grid-template-columns: 13rem minmax(0, 1fr); }
     .header__logo--img { width: 13rem; }

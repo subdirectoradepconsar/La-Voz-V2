@@ -1,3 +1,10 @@
+// ============================================================
+// tiempo_libre.js - Solo tiempo_libre.html
+// Bloque 1: carrusel de eventos (.events-carousel), autoplay 7 s (autoplayDelay), swipe y flechas.
+// Este mes no hay ventana emergente al entrar.
+// DISENO: estilos en css/a_tiempo_libre.css. Velocidad = autoplayDelay (ms).
+// ============================================================
+
 (() => {
     const carousel = document.querySelector(".events-carousel");
     const track = document.querySelector(".events-track");
@@ -80,44 +87,4 @@
     document.addEventListener("visibilitychange", scheduleAutoplay);
     showSlide(0);
     scheduleAutoplay();
-})();
-
-(() => {
-    const modal = document.getElementById("leisure-event-modal");
-    const closeBtn = document.getElementById("leisure-modal-close");
-    if (!modal || !closeBtn) return;
-
-    const openModal = () => {
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-    };
-
-    const closeModal = () => {
-        modal.classList.remove("is-open");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.removeProperty("overflow");
-    };
-
-    window.setTimeout(() => {
-        window.requestAnimationFrame(openModal);
-    }, 180);
-
-    closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (event) => {
-        if (event.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && modal.classList.contains("is-open")) {
-            closeModal();
-        }
-    });
-
-    const activeNavLinks = document.querySelectorAll('.navegacion__enlace[aria-current="page"]');
-    activeNavLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-            event.preventDefault();
-            openModal();
-        });
-    });
 })();

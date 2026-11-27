@@ -1,3 +1,12 @@
+/* ==========================================================================
+   DISEÑO DE LA PÁGINA HUMOR (humor.html)
+   Aquí se mueven colores naranjas, tipografías, tamaño del video,
+   cuadrícula de memes, el visor en grande y la vista en celular.
+   ========================================================================== */
+
+/* PALETA DE COLORES Y TIPOGRAFÍAS DE HUMOR
+   Cambia los --humor-orange-* para cambiar los tonos naranjas,
+   y --humor-font-body / --humor-font-heading para el tipo de letra. */
 :root {
     --humor-bg: #fafaf9;
     --humor-surface: #ffffff;
@@ -53,7 +62,7 @@
 .humor-eyebrow { margin-bottom: .25rem; color: var(--humor-orange-700); font-size: 1.05rem; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
 .page-humor h1 { max-width: 780px; margin: 0 auto 1rem; color: var(--humor-text); font-family: var(--humor-font-heading); font-size: clamp(2.6rem, 3vw, 3rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
 
-/* Tarjetas limpias */
+/* Tarjetas limpias (galería de memes en 3 columnas; cambia repeat(3, ...) si quieres más o menos columnas) */
 .humor-feed { padding: 0 0 clamp(6rem, 9vw, 10rem); }
 .humor-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: start; }
 .meme-card { min-width: 0; padding: 1rem; display: grid; background: var(--humor-surface); border: 1px solid var(--humor-border); border-radius: var(--humor-radius); box-shadow: var(--humor-shadow); transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
@@ -64,7 +73,7 @@
 .contenedor__meme:hover .meme_img { transform: scale(1.03); }
 .contenedor__meme:hover .meme-card__overlay, .contenedor__meme:focus-visible .meme-card__overlay { opacity: 1; transform: translate(-50%, 0); }
 
-/* Video destacado */
+/* Video destacado (aquí ajustas el ancho máximo y alto máximo del video .mp4) */
 .humor-reel { margin: 0 auto clamp(3.2rem, 6vw, 6rem); display: flex; justify-content: center; }
 .humor-video { width: min(100%, 42rem); max-height: 75vh; display: block; background: #000; border: 1px solid var(--humor-border); border-radius: var(--humor-radius); box-shadow: var(--humor-shadow); }
 .humor-reel .instagram-media { width: min(100%, 54rem) !important; min-width: 0 !important; margin: 0 auto !important; }
@@ -72,7 +81,8 @@
 .humor-reel > blockquote > a { min-height: 24rem; padding: 2rem; display: flex; align-items: center; justify-content: center; color: var(--humor-orange-700); background: var(--humor-surface); border: 1px solid var(--humor-border); border-radius: var(--humor-radius); box-shadow: var(--humor-shadow); font-weight: 700; text-align: center; }
 .humor-reel > blockquote > a:hover { color: var(--humor-orange-900); border-color: #f3d7c7; }
 
-/* Visor ampliado */
+/* Visor ampliado (ventanita oscura cuando le das clic a un meme)
+   OJO: no renombres .activo porque js/logica.js la usa para abrir y cerrar el visor */
 .modal-meme { position: fixed; inset: 0; z-index: 10000; width: 100vw; height: 100dvh; padding: 2rem; display: none; place-items: center; background: rgb(39 22 15 / 90%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); cursor: pointer; }
 .modal-meme.activo { display: grid; }
 .modal-meme__dialog { width: min(94vw, 1100px); max-height: 90dvh; padding: 1rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 14%); border-radius: var(--humor-radius); box-shadow: 0 35px 90px rgb(0 0 0 / 65%); }
@@ -132,6 +142,8 @@
     .page-humor *, .page-humor *::before, .page-humor *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+/* ================= TAMAÑOS FINALES DE LETRA Y TARJETAS =================
+   OJO: estos valores de aquí abajo son los que REALMENTE mandan en pantalla. */
 /* Escala de legibilidad y componentes: +30% */
 .humor-eyebrow { font-size: 1.4rem; }
 .page-humor h1 { max-width: 920px; font-size: clamp(3.4rem, 4vw, 4.2rem); }

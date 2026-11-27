@@ -1,3 +1,12 @@
+/* ==========================================================================
+   DISEÑO DE LA PÁGINA CONEXIÓN (conexion.html)
+   Aquí se mueven colores morados, tipos de letra, acomodo de tarjetas en
+   2 columnas, proporción de las fotos/carruseles y vista en celular.
+   ========================================================================== */
+
+/* PALETA DE COLORES Y TIPOGRAFÍAS DE CONEXIÓN
+   Cambia los --conexion-purple-* para cambiar los morados de la página,
+   y --conexion-font-body / --conexion-font-heading para el tipo de letra. */
 :root {
     --conexion-bg: #f8fafc;
     --conexion-surface: #ffffff;
@@ -96,6 +105,9 @@
 .carousel-slide img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; object-fit: contain; }
 .carousel-slide--trim-sides img, .carousel-slide--fill-frame img { object-fit: cover; object-position: center; }
 .bloque_vendedor--horizontal .carousel-container { height: auto; min-height: 0; aspect-ratio: var(--media-aspect); border-radius: 0; }
+/* PROPORCIÓN (ANCHO / ALTO) DE LAS FOTOS DE CADA ANUNCIANTE
+   Si agregas un anunciante con una foto cuadrada (1), horizontal (16 / 9 o 3 / 2) o
+   con medidas específicas, aquí es donde ajustas --media-aspect para que no se corte ni deje bordes raros. */
 .media-seminario { --media-aspect: 1622 / 970; }
 .media-artesanal { --media-aspect: 3 / 2; }
 .media-wings, .media-gauffles { --media-aspect: 1; }
@@ -174,6 +186,9 @@
     .page-conexion *, .page-conexion *::before, .page-conexion *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+/* ================= TAMAÑOS FINALES DE LETRA =================
+   OJO: estos tamaños de aquí abajo son los que REALMENTE mandan en pantalla
+   (le ganan a los de arriba). Si quieres agrandar o achicar textos o títulos, muévelo AQUÍ. */
 /* Escala de legibilidad: +30% */
 .conexion-eyebrow { font-size: 1.4rem; }
 .page-conexion h1 { max-width: 920px; font-size: clamp(3.4rem, 4vw, 4.2rem); }

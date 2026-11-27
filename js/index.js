@@ -1,3 +1,9 @@
+// ============================================================
+// index.js - Solo pagina de inicio (index.html)
+// Modal de cumpleanos: abre con #birthday-open, cierra con boton, clic fuera o Escape.
+// DISENO: la apariencia del modal se controla con la clase .is-open en css/index.css.
+// ============================================================
+
 const birthdayOpen = document.getElementById('birthday-open');
 const birthdayModal = document.getElementById('birthday-modal');
 const birthdayClose = document.getElementById('birthday-close');

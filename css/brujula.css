@@ -1,3 +1,12 @@
+/* ==========================================================================
+   DISEÑO DE LA PÁGINA BRÚJULA (brujula.html)
+   Aquí se mueven colores azules, tipos de letra, tamaño de textos,
+   espaciados de la nota y la vista en celular.
+   ========================================================================== */
+
+/* PALETA DE COLORES Y TIPOGRAFÍAS DE BRÚJULA
+   Cambia --compass-primary (y --compass-primary-rgb) para cambiar el azul de toda la página.
+   Cambia --compass-body-font / --compass-heading-font para cambiar las letras. */
 :root {
     --compass-bg: #f8fafc;
     --compass-surface: #ffffff;
@@ -90,7 +99,11 @@
 .compass-article h1 { max-width: 780px; margin: 0 auto 1rem; color: var(--compass-text); font-family: var(--compass-heading-font); font-size: clamp(2.6rem, 3vw, 3rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
 .compass-deck { width: fit-content; max-width: 760px; margin: 0 auto; padding: .65rem 1.1rem; color: var(--compass-primary); background: var(--compass-soft); border: 1px solid #cdd9f1; border-radius: .8rem; font: 600 1.15rem/1.45 var(--compass-body-font); }
 
-/* Lienzo principal */
+/* Lienzo principal (tarjeta blanca con el texto a la izquierda y la imagen + cita a la derecha)
+   - .compass-copy > p:first-child::first-letter: letra capital grande del primer párrafo
+   - .compass-copy > h2: subtítulos azules con el circulito a la izquierda
+   - .compass-visual: recuadro de la imagen de la derecha
+   - .compass-summary: recuadro de la frase/cita con comillas */
 .compass-card { padding: clamp(2rem, 3vw, 3.2rem); background: var(--compass-surface); border: 1px solid #f1f5f9; border-radius: 2rem; box-shadow: var(--compass-shadow); }
 .compass-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(26rem, .72fr); align-items: start; gap: clamp(2.4rem, 4vw, 5rem); }
 .compass-copy { min-width: 0; }
@@ -173,6 +186,9 @@
     .page-brujula *, .page-brujula *::before, .page-brujula *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+/* ================= TAMAÑOS FINALES DE LETRA =================
+   OJO: estos tamaños de aquí abajo son los que REALMENTE mandan en pantalla
+   (le ganan a los de arriba). Si quieres agrandar o achicar los textos, muévelo AQUÍ. */
 /* Escala de legibilidad: +30% */
 .compass-kicker { font-size: 1.4rem; }
 .compass-article h1 { max-width: 920px; font-size: clamp(3.4rem, 4vw, 4.2rem); }
