@@ -29,7 +29,20 @@
     --growth-container: 1220px;
 }
 
-.page-crecimiento { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; background: var(--growth-bg); color: var(--growth-text); font-family: var(--growth-font-body); font-size: 1.6rem; line-height: 1.7; }
+.page-crecimiento {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 10% 6%, rgb(var(--growth-primary-rgb) / 10%), transparent 34rem),
+        radial-gradient(circle at 90% 11%, rgb(54 124 53 / 7%), transparent 30rem),
+        var(--growth-bg);
+    color: var(--growth-text);
+    font-family: var(--growth-font-body);
+    font-size: 1.6rem;
+    line-height: 1.7;
+}
 .page-crecimiento :where(h1, h2, p, ul, figure) { margin-top: 0; }
 .page-crecimiento :where(a, button) { -webkit-tap-highlight-color: transparent; }
 .page-crecimiento a:focus-visible, .page-crecimiento button:focus-visible { outline: 3px solid var(--growth-accent); outline-offset: 3px; }
@@ -100,6 +113,124 @@
 .growth-badge--closing { margin: 2rem 0 0; }
 .pillar-card--accent { background: linear-gradient(145deg, #ffffff, rgb(var(--growth-primary-rgb) / 8%)); border-color: rgb(var(--growth-primary-rgb) / 30%); }
 
+/* ================= MICRO-INTERACCIONES Y VIDA EDITORIAL ================= */
+.growth-badge {
+    transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .28s ease, box-shadow .3s ease, background-color .28s ease;
+}
+
+.growth-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--growth-primary-rgb) / 45%);
+    background: rgb(var(--growth-primary-rgb) / 12%);
+    box-shadow: 0 10px 22px -14px rgb(var(--growth-primary-rgb) / 38%);
+}
+
+/* Respiración suave de la ilustración y su resplandor ambiental */
+.editorial-figure {
+    padding: 1rem 3rem 1.2rem;
+}
+
+.editorial-figure::before {
+    background: radial-gradient(ellipse, rgb(var(--growth-primary-rgb) / 20%), transparent 70%);
+    animation: growthAuraPulse 5.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.editorial-figure img {
+    border-radius: 1.4rem;
+    rotate: 0deg;
+    animation: growthFloat 5.5s ease-in-out infinite;
+    transition: rotate .45s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease;
+    will-change: transform;
+}
+
+.editorial-figure:hover img {
+    animation-play-state: paused;
+    rotate: -1.2deg;
+}
+
+@keyframes growthFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes growthAuraPulse {
+    0%, 100% { opacity: .65; transform: scale(.95); }
+    50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Elevación elástica y barra superior verde animada en tarjetas */
+.pillar-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .38s cubic-bezier(.16, 1, .3, 1),
+        border-color .3s ease,
+        box-shadow .38s cubic-bezier(.16, 1, .3, 1);
+}
+
+.pillar-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: .42rem;
+    background: linear-gradient(90deg, var(--growth-accent), var(--growth-primary), #8ce071);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .44s cubic-bezier(.16, 1, .3, 1);
+    pointer-events: none;
+}
+
+.pillar-card--accent::before {
+    transform: scaleX(.26);
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    border-color: rgb(var(--growth-primary-rgb) / 42%);
+    box-shadow:
+        0 22px 42px -20px rgb(var(--growth-primary-rgb) / 34%),
+        0 8px 18px -10px rgb(23 59 33 / 8%);
+}
+
+.pillar-card:hover::before,
+.pillar-card:focus-within::before {
+    transform: scaleX(1);
+}
+
+/* Pasos numerados interactivos con anillo verde luminoso */
+.learning-steps li {
+    transition:
+        transform .32s cubic-bezier(.16, 1, .3, 1),
+        background-color .28s ease,
+        border-color .28s ease,
+        box-shadow .32s cubic-bezier(.16, 1, .3, 1);
+}
+
+.learning-steps li::before {
+    transition:
+        transform .36s cubic-bezier(.34, 1.56, .64, 1),
+        background-color .28s ease,
+        box-shadow .32s ease;
+}
+
+.learning-steps li:hover {
+    transform: translateX(5px);
+    background: #ffffff;
+    border-color: rgb(var(--growth-primary-rgb) / 48%);
+    box-shadow: 0 12px 26px -16px rgb(var(--growth-primary-rgb) / 38%);
+}
+
+.learning-steps li:hover::before {
+    transform: scale(1.12);
+    background: var(--growth-primary);
+    box-shadow:
+        0 0 0 4px rgb(var(--growth-primary-rgb) / 24%),
+        0 4px 10px rgb(var(--growth-primary-rgb) / 34%);
+}
+
 /* Footer claro */
 .page-crecimiento .footer { margin: 0; padding: 2.4rem 0; background: #ffffff; border-top: 1px solid var(--growth-border); }
 .footer__inner { width: min(calc(100% - 3.2rem), var(--growth-container)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -142,7 +273,20 @@
     .dimensions-list li { padding-right: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .page-crecimiento *, .page-crecimiento *::before, .page-crecimiento *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .page-crecimiento *, .page-crecimiento *::before, .page-crecimiento *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+    .editorial-figure:hover img {
+        rotate: 0deg !important;
+    }
+    .growth-badge:hover,
+    .pillar-card:hover,
+    .learning-steps li:hover,
+    .learning-steps li:hover::before {
+        transform: none !important;
+    }
 }
 
 /* ================= TAMAÑOS FINALES DE LETRA =================

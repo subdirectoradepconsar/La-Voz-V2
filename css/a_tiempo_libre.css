@@ -182,6 +182,223 @@
 .event-slide__body > .event-slide__disclaimer { margin-top: .9rem; color: var(--leisure-muted); font-size: 1.05rem; font-style: italic; line-height: 1.5; }
 .events-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
+/* ================= MICRO-INTERACCIONES, TILT 3D Y BARRA DEL CARRUSEL ================= */
+.leisure-deck {
+    transition: transform .28s cubic-bezier(.16, 1, .3, 1), border-color .28s ease, box-shadow .28s ease;
+}
+
+.leisure-deck:hover {
+    transform: translateY(-2px);
+    border-color: #dec074;
+    box-shadow: 0 10px 22px -14px rgb(var(--leisure-primary-rgb) / 42%);
+}
+
+/* Aura cromática, barra superior luminosa y GIF con rebote elástico */
+.leisure-card {
+    transform-style: preserve-3d;
+    transition:
+        border-color .28s ease,
+        box-shadow .34s cubic-bezier(.16, 1, .3, 1),
+        transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+
+.leisure-card.is-tilting {
+    transition:
+        border-color .28s ease,
+        box-shadow .34s cubic-bezier(.16, 1, .3, 1),
+        transform .12s ease-out;
+    will-change: transform;
+}
+
+.leisure-card::before {
+    z-index: 3;
+    transition:
+        height .28s cubic-bezier(.16, 1, .3, 1),
+        box-shadow .32s ease,
+        filter .32s ease;
+}
+
+.leisure-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+        34rem circle at var(--aura-x, 82%) var(--aura-y, 12%),
+        color-mix(in srgb, var(--card-accent) 13%, transparent),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+}
+
+.leisure-card__media,
+.leisure-card__body {
+    position: relative;
+    z-index: 1;
+}
+
+.leisure-card:hover::before,
+.leisure-card:focus-within::before {
+    height: .55rem;
+    box-shadow:
+        0 2px 16px color-mix(in srgb, var(--card-accent) 72%, transparent),
+        0 0 8px color-mix(in srgb, var(--card-accent) 52%, transparent);
+    filter: brightness(1.08);
+}
+
+.leisure-card:hover::after,
+.leisure-card:focus-within::after {
+    opacity: 1;
+}
+
+.leisure-category-gif {
+    transition:
+        transform .42s cubic-bezier(.34, 1.56, .64, 1),
+        border-color .28s ease,
+        box-shadow .28s ease;
+}
+
+.leisure-card:hover .leisure-category-gif,
+.leisure-card:focus-within .leisure-category-gif {
+    transform: scale(1.14) rotate(-6deg);
+    border-color: color-mix(in srgb, var(--card-accent) 45%, var(--card-border));
+    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--card-accent) 46%, transparent);
+}
+
+/* Entrada coreografiada de cada evento del carrusel */
+.events-track {
+    transition: transform .55s cubic-bezier(.16, 1, .3, 1);
+}
+
+.events-showcase.is-enhanced .event-slide:not(.is-active) .event-slide__media img {
+    transform: scale(1.04);
+}
+
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__media img {
+    transform: scale(1);
+    transition: transform .85s cubic-bezier(.16, 1, .3, 1);
+}
+
+.events-showcase.is-enhanced .event-slide .event-slide__body > .leisure-category,
+.events-showcase.is-enhanced .event-slide .event-slide__body > h3,
+.events-showcase.is-enhanced .event-slide .event-slide__body > p,
+.events-showcase.is-enhanced .event-slide .leisure-details li {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition:
+        opacity .48s cubic-bezier(.16, 1, .3, 1),
+        transform .54s cubic-bezier(.16, 1, .3, 1);
+}
+
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > .leisure-category,
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > h3,
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > p,
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > .leisure-category { transition-delay: .06s; }
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > h3 { transition-delay: .13s; }
+.events-showcase.is-enhanced .event-slide.is-active .event-slide__body > p { transition-delay: .20s; }
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li:nth-child(1) { transition-delay: .27s; }
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li:nth-child(2) { transition-delay: .33s; }
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li:nth-child(3) { transition-delay: .39s; }
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li:nth-child(4) { transition-delay: .45s; }
+.events-showcase.is-enhanced .event-slide.is-active .leisure-details li:nth-child(n+5) { transition-delay: .51s; }
+
+/* Barra inferior de paginación con píldora activa y progreso de autoplay */
+.events-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    margin-top: 1.4rem;
+    padding: .2rem .4rem 0;
+}
+
+.events-dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem;
+    padding: .4rem 0;
+}
+
+.events-dot {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+        width .38s cubic-bezier(.16, 1, .3, 1),
+        background-color .25s ease,
+        transform .25s ease;
+}
+
+.events-dot:hover {
+    background: #94a3b8;
+    transform: scale(1.1);
+}
+
+.events-dot.is-active {
+    width: 2.8rem;
+    background: #ead9ad;
+    transform: none;
+}
+
+.events-dot__fill {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--leisure-emerald), var(--leisure-primary));
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.events-dot.is-active .events-dot__fill {
+    opacity: 1;
+    animation: eventsDotProgress var(--autoplay-delay, 7000ms) linear forwards;
+}
+
+.events-showcase.is-paused .events-dot.is-active .events-dot__fill {
+    animation-play-state: paused;
+}
+
+@keyframes eventsDotProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.events-footer__counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin: 0;
+    color: var(--leisure-muted);
+    font-family: var(--leisure-heading-font);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.events-footer__counter strong {
+    color: var(--leisure-emerald);
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
 /* Pie claro institucional */
 .page-tiempo .footer { margin-top: auto; padding: 2.4rem 0; background: #fff; border-top: 1px solid #e2e8f0; }
 .page-tiempo .footer__inner { width: min(calc(100% - 3.2rem), var(--leisure-container)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -229,6 +446,7 @@
     .event-slide__media--book { aspect-ratio: 269 / 335; }
     .event-slide__media--gallery { aspect-ratio: 4 / 3; }
     .event-slide__swipe-hint { display: inline-flex; align-items: center; }
+    .events-footer { margin-top: 1.1rem; padding-inline: .2rem; }
     .event-slide__body { padding: 2rem; }
     .event-slide__body h3 { font-size: 2.4rem; }
     .page-tiempo .footer__inner { flex-direction: column; text-align: center; }
@@ -239,7 +457,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .page-tiempo *, .page-tiempo *::before, .page-tiempo *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .page-tiempo *, .page-tiempo *::before, .page-tiempo *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+    }
+    .leisure-deck:hover,
+    .leisure-card,
+    .leisure-card:hover,
+    .leisure-card:hover .leisure-card__image,
+    .leisure-card:hover .leisure-category-gif,
+    .events-showcase.is-enhanced .event-slide:not(.is-active) .event-slide__media img,
+    .events-showcase.is-enhanced .event-slide .event-slide__body > .leisure-category,
+    .events-showcase.is-enhanced .event-slide .event-slide__body > h3,
+    .events-showcase.is-enhanced .event-slide .event-slide__body > p,
+    .events-showcase.is-enhanced .event-slide .leisure-details li {
+        transform: none !important;
+    }
+    .events-dot.is-active .events-dot__fill {
+        transform: scaleX(1) !important;
+    }
 }
 
 /* ================= TAMAÑOS FINALES DE LETRA =================

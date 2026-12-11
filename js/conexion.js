@@ -1,9 +1,12 @@
 // ============================================================
-// conexion.js - Solo conexion.html
-// Carruseles de imagenes (.carousel-container--multiple): flechas, teclado, swipe,
-// autoplay cada 5 s (AUTOPLAY_DELAY), pausa si no es visible o hay foco/puntero.
-// Tambien ajusta la proporcion de imagen (--media-aspect o data-media-aspect en el slide).
-// DISENO: velocidad = AUTOPLAY_DELAY (ms). Tamanos/estilos en css/conexion.css.
+// conexion.js - Solo conexion.html (UTF-8)
+// Carruseles de imágenes (.carousel-container--multiple): flechas, teclado, swipe,
+// puntos interactivos (.conexion-dots), barra visual de progreso (.conexion-autoplay-bar),
+// autoplay cada 5 s (AUTOPLAY_DELAY) y pausa limpia en hover, foco, puntero o fuera de vista.
+// También ajusta la proporción de imagen (--media-aspect o data-media-aspect en el slide).
+// DISEÑO: velocidad = AUTOPLAY_DELAY (ms). Tamaños y colores en css/conexion.css.
+//         Para agregar o quitar fotos en un carrusel, solo edita los <figure class="carousel-slide">
+//         en conexion.html; los puntos y el contador se generan solos.
 // ============================================================
 
 (() => {
@@ -47,6 +50,42 @@
 
         if (!track || slides.length < 2) return;
 
+        carousel.style.setProperty('--autoplay-duration', `${AUTOPLAY_DELAY}ms`);
+
+        // Inyectar puntos de paginación interactivos (.conexion-dots)
+        let dotsContainer = carousel.querySelector('.conexion-dots');
+        if (!dotsContainer) {
+            dotsContainer = document.createElement('div');
+            dotsContainer.className = 'conexion-dots';
+            dotsContainer.setAttribute('role', 'group');
+            dotsContainer.setAttribute('aria-label', 'Seleccionar imagen');
+            carousel.appendChild(dotsContainer);
+        }
+
+        dotsContainer.textContent = '';
+        const dotButtons = slides.map((_, slideIndex) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'conexion-dot';
+            dot.setAttribute('aria-label', `Ver imagen ${slideIndex + 1} de ${slides.length}`);
+            dotsContainer.appendChild(dot);
+            return dot;
+        });
+
+        // Inyectar barra visual de autoplay (.conexion-autoplay-bar)
+        let progressBar = carousel.querySelector('.conexion-autoplay-bar');
+        let progressFill = progressBar?.querySelector('.conexion-autoplay-bar__fill');
+        if (!progressBar) {
+            progressBar = document.createElement('div');
+            progressBar.className = 'conexion-autoplay-bar';
+            progressBar.setAttribute('aria-hidden', 'true');
+
+            progressFill = document.createElement('span');
+            progressFill.className = 'conexion-autoplay-bar__fill';
+            progressBar.appendChild(progressFill);
+            carousel.appendChild(progressBar);
+        }
+
         let activeIndex = 0;
         let timerId = null;
         let scrollFrame = null;
@@ -55,15 +94,36 @@
         let isVisible = !('IntersectionObserver' in window);
         let isKeyboardFocused = false;
         let isPointerDown = false;
+        let isHovered = false;
+        let remainingMs = AUTOPLAY_DELAY;
+        let cycleStartedAt = 0;
+        let hasStartedCycle = false;
 
         const updateStatus = () => {
             carousel.dataset.carouselStatus = `${activeIndex + 1} / ${slides.length}`;
+            dotButtons.forEach((dot, idx) => {
+                const isActive = idx === activeIndex;
+                dot.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
+            });
         };
 
-        const stopAutoplay = () => {
+        const clearAutoplayTimer = () => {
             if (timerId === null) return;
             window.clearTimeout(timerId);
             timerId = null;
+        };
+
+        const resetAutoplayCycle = () => {
+            clearAutoplayTimer();
+            remainingMs = AUTOPLAY_DELAY;
+            hasStartedCycle = false;
+            carousel.classList.remove('is-autoplay-paused');
+            progressFill?.classList.remove('is-running');
         };
 
         const canAutoplay = () => (
@@ -71,21 +131,54 @@
             !document.hidden &&
             isVisible &&
             !isKeyboardFocused &&
-            !isPointerDown
+            !isPointerDown &&
+            !isHovered
         );
 
-        const scheduleAutoplay = () => {
-            stopAutoplay();
-            if (!canAutoplay()) return;
+        const syncAutoplay = () => {
+            if (reducedMotion.matches) {
+                resetAutoplayCycle();
+                return;
+            }
 
-            timerId = window.setTimeout(() => {
-                showSlide(activeIndex + 1);
-            }, AUTOPLAY_DELAY);
+            if (canAutoplay()) {
+                if (timerId !== null) return;
+
+                carousel.classList.remove('is-autoplay-paused');
+                if (!hasStartedCycle) {
+                    remainingMs = AUTOPLAY_DELAY;
+                    if (progressFill) {
+                        progressFill.classList.remove('is-running');
+                        void progressFill.offsetWidth;
+                        progressFill.classList.add('is-running');
+                    }
+                    hasStartedCycle = true;
+                }
+
+                cycleStartedAt = performance.now();
+                timerId = window.setTimeout(() => {
+                    timerId = null;
+                    resetAutoplayCycle();
+                    showSlide(activeIndex + 1);
+                }, remainingMs);
+                return;
+            }
+
+            if (timerId !== null) {
+                const elapsed = performance.now() - cycleStartedAt;
+                remainingMs = Math.max(120, remainingMs - elapsed);
+                clearAutoplayTimer();
+            }
+
+            if (hasStartedCycle) {
+                carousel.classList.add('is-autoplay-paused');
+            }
         };
 
         const showSlide = (requestedIndex) => {
             activeIndex = (requestedIndex + slides.length) % slides.length;
             updateStatus();
+            resetAutoplayCycle();
 
             if (programmaticScrollTimer !== null) {
                 window.clearTimeout(programmaticScrollTimer);
@@ -101,21 +194,30 @@
                 isProgrammaticScroll = false;
                 syncActiveSlide();
             }, reducedMotion.matches ? 0 : 500);
-            scheduleAutoplay();
+            syncAutoplay();
         };
 
         const syncActiveSlide = () => {
             if (track.clientWidth === 0) return;
-            activeIndex = Math.max(0, Math.min(
+            const nextIndex = Math.max(0, Math.min(
                 slides.length - 1,
                 Math.round(track.scrollLeft / track.clientWidth)
             ));
+            const changed = nextIndex !== activeIndex;
+            activeIndex = nextIndex;
             updateStatus();
-            scheduleAutoplay();
+            if (changed) {
+                resetAutoplayCycle();
+            }
+            syncAutoplay();
         };
 
         previousButton?.addEventListener('click', () => showSlide(activeIndex - 1));
         nextButton?.addEventListener('click', () => showSlide(activeIndex + 1));
+
+        dotButtons.forEach((dot, dotIndex) => {
+            dot.addEventListener('click', () => showSlide(dotIndex));
+        });
 
         track.addEventListener('keydown', (event) => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -132,16 +234,32 @@
             });
         }, { passive: true });
 
+        carousel.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            isHovered = true;
+            syncAutoplay();
+        });
+
+        carousel.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            isHovered = false;
+            syncAutoplay();
+        });
+
         carousel.addEventListener('focusin', (event) => {
             isKeyboardFocused = event.target.matches(':focus-visible');
-            if (isKeyboardFocused) stopAutoplay();
+            if (isKeyboardFocused) syncAutoplay();
         });
 
         carousel.addEventListener('focusout', () => {
             window.setTimeout(() => {
                 const focusedElement = document.activeElement;
-                isKeyboardFocused = carousel.contains(focusedElement) && focusedElement.matches(':focus-visible');
-                scheduleAutoplay();
+                isKeyboardFocused = Boolean(
+                    focusedElement &&
+                    carousel.contains(focusedElement) &&
+                    focusedElement.matches(':focus-visible')
+                );
+                syncAutoplay();
             }, 0);
         });
 
@@ -152,13 +270,13 @@
             }
             isProgrammaticScroll = false;
             isPointerDown = true;
-            stopAutoplay();
+            syncAutoplay();
         }, { passive: true });
 
         const releasePointer = () => {
             if (!isPointerDown) return;
             isPointerDown = false;
-            scheduleAutoplay();
+            syncAutoplay();
         };
 
         window.addEventListener('pointerup', releasePointer, { passive: true });
@@ -167,20 +285,20 @@
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(([entry]) => {
                 isVisible = entry.isIntersecting;
-                scheduleAutoplay();
+                syncAutoplay();
             }, { threshold: 0.15 });
             observer.observe(carousel);
         }
 
-        document.addEventListener('visibilitychange', scheduleAutoplay);
+        document.addEventListener('visibilitychange', syncAutoplay);
         if (typeof reducedMotion.addEventListener === 'function') {
-            reducedMotion.addEventListener('change', scheduleAutoplay);
+            reducedMotion.addEventListener('change', syncAutoplay);
         } else {
-            reducedMotion.addListener(scheduleAutoplay);
+            reducedMotion.addListener(syncAutoplay);
         }
         window.addEventListener('resize', syncActiveSlide, { passive: true });
 
         updateStatus();
-        scheduleAutoplay();
+        syncAutoplay();
     });
 })();
